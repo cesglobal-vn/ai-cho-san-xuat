@@ -1,0 +1,1277 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buổi 2: Skill: đóng gói SOP, WI, đào tạo công nhân mới và báo cáo ca</title><meta name="description" content="Đóng gói việc lặp lại thành Skill để gọi lại bằng một câu, kết quả đúng một khuôn cho cả nhà máy."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--navy:#0E3A97;--night:#071431;--teal:#0699B5;--red:#F0393A;--gold:#F09A00;--green:#1E9E6A;
+--paper:#F2F4F8;--card:#fff;--ink:#0B1A38;--muted:#56637F;--line:#D5DCEA;--code:#0A1530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}}
+:root[data-theme="dark"]{--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:var(--night);color:#EAF0FF}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header.top a{color:#EAF0FF;text-decoration:none;font-weight:700}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap}header.top nav a{font-weight:600;font-size:15px;padding:6px 12px;border-radius:8px;color:#B9C7EA}
+header.top nav a.on,header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.brand{display:flex;align-items:center;gap:10px}.brand i{width:26px;height:26px;border-radius:6px;background:conic-gradient(var(--red) 0 25%,var(--navy) 0 50%,var(--teal) 0 75%,var(--gold) 0)}
+.hero{background:radial-gradient(900px 400px at 85% 0,#123173 0,transparent 60%),var(--night);color:#EAF0FF;padding:56px 0 64px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9FB3E0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#C3D0EE;max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.meta span{font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+main{padding:36px 0 60px}
+h2.sec{font-size:26px;margin:44px 0 16px;letter-spacing:-.01em;scroll-margin-top:80px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;color:inherit;display:block;position:relative}
+a.card:hover{border-color:var(--teal);transform:translateY(-2px);transition:.2s}
+.card .no{font:600 13px "JetBrains Mono",monospace;color:var(--teal)}.card h3{margin:6px 0 8px;font-size:19px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:15px}.card .lv{display:inline-block;margin-top:12px;font-size:13px;padding:3px 10px;border-radius:6px;background:rgba(6,153,181,.1);color:var(--teal);font-weight:600}
+.card.soon{opacity:.6}.card .badge{position:absolute;right:16px;top:16px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.card.open .badge{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.slidebox{background:#040B1E;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.slidebox iframe{width:100%;height:100%;border:0;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.group{margin:26px 0 8px;font-size:18px;color:var(--muted);font-weight:700}
+.pr{background:var(--code);border-radius:14px;overflow:hidden;margin:12px 0 16px;color:#E6EEFF}
+.pr header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 10px 18px;background:#0F1E44;font-size:14px;color:#9CB0DD}
+.pr header b{color:var(--gold)}
+.pr pre{margin:0;padding:16px 18px 18px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6}
+.copy{font:600 13px "Be Vietnam Pro",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--teal)}.copy.done{background:var(--green)}
+details.doc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+details.doc summary{cursor:pointer;padding:16px 22px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.doc summary small{font-weight:500;color:var(--muted);font-size:13px}
+.md{padding:4px 26px 26px;border-top:1.5px solid var(--line)}
+.md h1{font-size:26px;line-height:1.3}.md h2{font-size:22px;margin-top:34px;padding-top:12px;border-top:1px dashed var(--line)}.md h3{font-size:18px}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.md th{background:rgba(14,58,151,.08)}
+.md blockquote{margin:14px 0;padding:10px 18px;border-left:5px solid var(--teal);background:rgba(6,153,181,.07);border-radius:0 10px 10px 0}
+.md code{font-size:.9em;background:rgba(14,58,151,.08);padding:1px 6px;border-radius:5px}.md .pr code{background:none;padding:0;font-size:inherit}
+.md li{margin:3px 0}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.files li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.files li span{font-family:"JetBrains Mono",monospace;font-size:14px;word-break:break-all}.files li small{color:var(--muted);display:block;font-family:"Be Vietnam Pro";font-size:13px}
+.note{border-left:5px solid var(--gold);background:rgba(240,154,0,.08);padding:12px 18px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+@media (max-width:640px){header.top nav{display:none}.md{padding:4px 16px 20px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI cho khối Sản xuất</a><nav><a href="index.html">Tổng quan</a><a href="buoi-01.html">Buổi 1</a><a href="buoi-02.html" class="on">Buổi 2</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Ứng dụng AI cho khối Sản xuất · Buổi 2 / 6</div>
+<h1>Skill: đóng gói SOP, WI, đào tạo công nhân mới và báo cáo ca</h1><p>Đóng gói việc lặp lại thành Skill để gọi lại bằng một câu, kết quả đúng một khuôn cho cả nhà máy.</p>
+<div class="meta"><span>150 phút</span><span>Skill</span><span>Claude Desktop, chế độ Code</span></div></div></section>
+<main><div class="wrap">
+<div class="row"><a class="btn" href="#slide">Slide</a><a class="btn ghost" href="#cau-lenh">Câu lệnh</a><a class="btn ghost" href="#tai-lieu">Tài liệu</a><a class="btn ghost" href="#file">File thực hành</a></div>
+<h2 class="sec" id="slide">Slide trình chiếu</h2>
+<div class="slidebox"><iframe src="slides/buoi-02.html" title="Slide Buổi 2" loading="lazy" allowfullscreen></iframe></div>
+<div class="row"><a class="btn" href="slides/buoi-02.html" target="_blank" rel="noopener">Mở slide toàn màn hình</a></div>
+<p class="note">Điều khiển slide: phím mũi tên trái, phải hoặc Space để chuyển trang; phím F để toàn màn hình. Trang có câu lệnh có nút Sao chép.</p>
+<h2 class="sec" id="cau-lenh">Câu lệnh</h2><p>Sao chép rồi dán vào Claude Desktop, chế độ Code. Chữ in hoa là chỗ thay bằng thông tin của mình.</p>
+<div class="group">PHẦN B. Cấu trúc một skill</div>
+<div class="pr"><header><span><b>Bước 1. Mổ xẻ skill bao-cao-ca (học viên đọc, 10 phút)</b></span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file .claude/skills/bao-cao-ca/SKILL.md, là một skill mẫu.
+
+Việc cần làm: giải thích cho tôi skill này gồm những phần nào, mỗi phần để làm gì, bằng lời đơn giản cho người không biết lập trình. Chỉ ra dòng description, và cho tôi biết câu nào tôi nói thì bạn sẽ dùng skill này.</pre></div>
+<div class="group">PHẦN C · Tài liệu thực hành 1: Tạo skill qua 5 bước</div>
+<div class="pr"><header><span><b>Bước 1. Giao việc thô</b></span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file 01_ghi-chu-thay-khuon-may-07.md, là ghi chú thay khuôn máy 07 do tổ trưởng ghi vội.
+
+Việc cần làm: viết lại ghi chú này thành hướng dẫn thay khuôn cho công nhân.</pre></div>
+<div class="pr"><header><span><b>Bước 2. Đặt khuôn kết quả</b></span><button class="copy">Sao chép</button></header><pre>Viết lại theo đúng khuôn sau, lần nào cũng dùng khuôn này:
+
+1. Tiêu đề: WI-&lt;số&gt;: &lt;tên công việc&gt;
+2. Bảng thông tin: mã tài liệu, áp dụng cho máy nào, người soạn, người duyệt, ngày soạn, phiên bản
+3. Các mục: Mục đích, Phạm vi, Dụng cụ và đồ bảo hộ, Các bước thực hiện, Tiêu chí đạt, Xử lý khi bất thường
+4. Mục &quot;Các bước thực hiện&quot; là bảng 5 cột: Bước, Việc làm, Thông số, Người làm, Lưu ý an toàn</pre></div>
+<div class="pr"><header><span><b>Bước 3. Không tự điền, thiếu thì hỏi lại</b></span><button class="copy">Sao chép</button></header><pre>Thêm quy tắc cho việc này:
+
+1. Không tự điền thông số, người làm, đồ bảo hộ nếu ghi chú không có. Ô nào thiếu thì ghi [CẦN BỔ SUNG].
+2. Số đi kèm chữ &quot;khoảng&quot;, &quot;tầm&quot;, &quot;chừng&quot; thì ghi nguyên văn và thêm [CẦN XÁC NHẬN].
+3. Trước khi viết, hỏi tôi tối đa 5 câu về những chỗ còn thiếu, mỗi câu một ý, chờ tôi trả lời rồi mới viết.
+
+Làm lại từ đầu với file ghi chú máy 07 theo quy tắc này.</pre></div>
+<div class="pr"><header><span><b>Bước 3. Không tự điền, thiếu thì hỏi lại · Gợi ý trả lời</b></span><button class="copy">Sao chép</button></header><pre>1. Khuôn nguội dưới 60 độ mới được tháo.
+2. Chỉ người có chứng chỉ vận hành cẩu mới được cẩu khuôn.
+3. Đồ bảo hộ: găng tay chịu nhiệt, giày bảo hộ, mũ bảo hộ.
+4. Tiêu chí QC: chưa có, để trống.</pre></div>
+<div class="pr"><header><span><b>Bước 4. Soát mâu thuẫn và bảo mật</b></span><button class="copy">Sao chép</button></header><pre>Thêm hai quy tắc nữa:
+
+1. Cuối tài liệu luôn có bảng &quot;Chỗ mâu thuẫn và chỗ còn thiếu&quot;, 3 cột: Chỗ nào, Vấn đề là gì, Cần ai xác nhận.
+2. Nếu ghi chú có tên khách hàng, giá, công thức pha màu, thông tin cá nhân công nhân thì dừng lại nhắc tôi, không chép các thông tin đó vào tài liệu.</pre></div>
+<div class="pr"><header><span><b>Bước 5. Hoàn thiện cách viết và nơi lưu</b></span><button class="copy">Sao chép</button></header><pre>Thêm các quy tắc cuối:
+
+1. Mỗi bước bắt đầu bằng động từ, câu ngắn, để công nhân mới đọc là hiểu. Từ chuyên môn khó thì giải thích ngay trong câu.
+2. Dòng cuối tài liệu luôn là: &quot;Bản nháp do AI soạn, chờ trưởng bộ phận và QA kiểm tra, duyệt, ký ban hành.&quot;
+3. Lưu file theo luật đánh số và thư mục trong CLAUDE.md, rồi mở file lên cho tôi xem.</pre></div>
+<div class="pr"><header><span><b>Đóng gói thành skill</b></span><button class="copy">Sao chép</button></header><pre>Kết quả này đã đạt. Hãy đóng gói toàn bộ những gì tôi đã dặn trong phiên này thành một skill tên soan-wi-thay-khuon.
+
+Việc cần làm:
+1. Tạo thư mục .claude/skills/soan-wi-thay-khuon/ trong thư mục đang mở, bên trong có file SKILL.md.
+2. Đầu file có phần khai báo gồm name và description. Description viết rõ skill làm gì và dùng khi nào, có các câu người dùng hay nói như &quot;viết WI thay khuôn&quot;, &quot;chuẩn hóa ghi chú thay khuôn&quot;, &quot;soạn hướng dẫn thay khuôn&quot;.
+3. Phần thân gồm: Khi nào dùng, Kiểm tra đầu vào (hỏi tối đa 5 câu), Khuôn kết quả, Cách viết, Luật bắt buộc, Lưu file, và một ví dụ ngắn lấy từ ghi chú máy 07.
+4. Chỉ ghi những quy tắc tôi đã dặn, không tự thêm quy tắc mới.
+
+Kết quả: báo cho tôi đường dẫn file SKILL.md và tóm tắt skill trong 5 dòng.</pre></div>
+<div class="pr"><header><span><b>Tự kiểm tra skill vừa đóng gói · Thiếu điểm nào</b></span><button class="copy">Sao chép</button></header><pre>File SKILL.md còn thiếu: &lt;ghi điểm còn thiếu&gt;. Bổ sung giúp tôi, lưu bản cũ vào backup trước khi sửa.</pre></div>
+<div class="group">PHẦN D · Tài liệu thực hành 2: Kích hoạt và kiểm thử skill</div>
+<div class="pr"><header><span><b>Bài 1. Skill đã có trong danh sách chưa</b></span><button class="copy">Sao chép</button></header><pre>Bạn đang có những skill nào trong thư mục này? Liệt kê tên và một dòng mô tả của từng skill.</pre></div>
+<div class="pr"><header><span><b>Bài 2. Gọi đích danh</b></span><button class="copy">Sao chép</button></header><pre>/soan-wi-thay-khuon Tôi gửi bạn file 02_ghi-chu-thay-khuon-may-12.md, là ghi chú thay khuôn máy 12 do trưởng ca chép lại lời thợ.</pre></div>
+<div class="pr"><header><span><b>Bài 4. Gọi tự nhiên ở một phiên mới</b></span><button class="copy">Sao chép</button></header><pre>Chuyển giúp tôi ghi chú thay khuôn máy 12 trong file 02_ghi-chu-thay-khuon-may-12.md thành hướng dẫn công việc cho công nhân mới.</pre></div>
+<div class="pr"><header><span><b>Bài 4. Gọi tự nhiên ở một phiên mới · Claude không tự dùng skill</b></span><button class="copy">Sao chép</button></header><pre>Tôi vừa nhờ bạn chuyển ghi chú thay khuôn thành hướng dẫn công việc nhưng bạn không dùng skill soan-wi-thay-khuon.
+Sửa phần description trong SKILL.md của skill này, thêm các cách nói người dùng hay dùng cho việc này. Lưu bản cũ vào backup trước khi sửa.</pre></div>
+<div class="pr"><header><span><b>Bài 5. Skill không được bật nhầm</b></span><button class="copy">Sao chép</button></header><pre>Tóm tắt giúp tôi nội dung file CLAUDE.md trong 5 dòng.</pre></div>
+<div class="pr"><header><span><b>Sửa và nâng cấp skill · Mỗi lần skill chạy chưa đạt</b></span><button class="copy">Sao chép</button></header><pre>Skill soan-wi-thay-khuon vừa chạy chưa đạt ở chỗ: &lt;mô tả chỗ chưa đạt&gt;.
+Sửa SKILL.md để lần sau không lặp lại. Lưu bản cũ vào backup trước khi sửa, sau đó cho tôi xem đoạn đã sửa.</pre></div>
+<div class="group">PHẦN E. Bài tập: tự tạo skill cho công việc của mình</div>
+<div class="pr"><header><span><b>Bước 4. Tạo skill của mình (20 phút)</b></span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file &lt;TÊN FILE&gt;, là &lt;MÔ TẢ FILE, ví dụ: ghi chú giao ca tôi viết cuối ca&gt;.
+
+Việc cần làm: &lt;VIỆC CẦN LÀM, ví dụ: viết thành biên bản giao ca để gửi trưởng ca sau&gt;.</pre></div>
+<div class="group">PHẦN F. Cài thêm skill có sẵn: bộ skill sản xuất và slidemotion</div>
+<div class="pr"><header><span><b>Bước 6. Cài bộ skill khối sản xuất</b></span><button class="copy">Sao chép</button></header><pre>Tôi muốn cài bộ skill khối sản xuất từ địa chỉ https://github.com/cesglobal-vn/ai-cho-san-xuat vào thư mục đang mở.
+
+Việc cần làm:
+1. Tải repo này về một thư mục tạm.
+2. Đọc từng file SKILL.md trong thư mục .claude/skills của repo. Tóm tắt cho tôi mỗi skill làm gì, có chạy lệnh hay script nào trên máy không.
+3. Chờ tôi đồng ý rồi mới chép các thư mục skill vào .claude/skills của thư mục đang mở. Skill nào trùng tên với skill tôi đã có thì hỏi tôi trước.</pre></div>
+<div class="pr"><header><span><b>Bước 7. Cài skill slidemotion</b></span><button class="copy">Sao chép</button></header><pre>Tôi muốn cài skill slidemotion để làm slide, từ địa chỉ https://github.com/andyluu98/slidemotion.
+
+Việc cần làm:
+1. Tải về thư mục skill dùng chung cho cả máy: C:\Users\&lt;tên tài khoản máy của tôi&gt;\.claude\skills\slidemotion
+2. Đọc SKILL.md và README.md, tóm tắt skill làm gì và có chạy lệnh nào trên máy không.
+3. Báo tôi khi cài xong.</pre></div>
+<div class="pr"><header><span><b>Bước 8. Ghép hai skill: báo cáo ca rồi làm slide giao ban</b></span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file 03_nhat-ky-ca-2-ngay-25-11.md, là nhật ký ca 2 ngày 25/11 trưởng ca ghi tay.
+
+Việc cần làm:
+1. Dùng skill bao-cao-ca lập báo cáo ca từ nhật ký này. Chỗ nào chưa rõ thì hỏi tôi trước.
+2. Sau khi tôi duyệt báo cáo, dùng skill slidemotion làm 5 slide giao ban buổi sáng từ báo cáo đó: sản lượng so với kế hoạch, dừng máy, chất lượng, an toàn, việc bàn giao ca sau.
+
+Kết quả: file báo cáo ca và file slide HTML, lưu theo luật trong CLAUDE.md, mở lên cho tôi xem.</pre></div>
+<h2 class="sec" id="tai-lieu">Tài liệu</h2>
+<details class="doc" open><summary>Giáo án và các bước làm theo<small><a href="files/buoi-02/01_lam-theo-tung-buoc.md" download>Tải .md</a></small></summary>
+<div class="md"><h1>Buổi 2: Biến việc lặp lại thành Skill, gọi một câu là làm</h1>
+<blockquote>
+<p>Cách dùng file này: mỗi phần có hai khúc. Khúc <strong>Lý thuyết</strong> đọc để hiểu mình sắp làm gì và vì sao. Khúc <strong>Thao tác</strong> có sẵn prompt, sao chép rồi dán vào Claude Desktop, chế độ <strong>Code</strong>.</p>
+<p>Buổi này dùng kèm hai tài liệu thực hành:</p>
+<ul>
+<li><code>02_tao-skill-5-buoc.md</code>: tạo skill qua 5 bước rồi đóng gói</li>
+<li><code>03_kich-hoat-va-kiem-thu-skill.md</code>: kích hoạt và kiểm thử skill</li>
+</ul>
+<p>Sáu phần, đi từ dễ tới khó:</p>
+<ul>
+<li>Phần A: Skill là gì, khác <code>CLAUDE.md</code> ở điểm nào, việc nào nên làm thành skill</li>
+<li>Phần B: cấu trúc một skill, đọc mổ xẻ một skill mẫu của nhà máy</li>
+<li>Phần C: tạo skill qua 5 bước rồi đóng gói (giảng viên làm mẫu, học viên làm theo)</li>
+<li>Phần D: kích hoạt và kiểm thử skill</li>
+<li>Phần E: bài tập: tự tạo skill cho công việc của mình</li>
+<li>Phần F: cài bộ skill khối sản xuất và skill <code>slidemotion</code> làm slide giao ban</li>
+</ul>
+</blockquote>
+<h2>Chuẩn bị trước buổi học</h2>
+<ul>
+<li>☐ Đã xong Buổi 1: có thư mục <code>AI-San-Xuat</code>, có <code>CLAUDE.md</code> với bốn luật an toàn.</li>
+<li>☐ Tải bộ file thực hành Buổi 2, chép 3 file trong thư mục <code>demo/</code> vào thư mục <code>AI-San-Xuat</code>:</li>
+<li><code>01_ghi-chu-thay-khuon-may-07.md</code>: ghi chú thay khuôn, dùng để tạo skill</li>
+<li><code>02_ghi-chu-thay-khuon-may-12.md</code>: ghi chú thay khuôn khác, dùng để kiểm thử skill</li>
+<li><code>03_nhat-ky-ca-2-ngay-25-11.md</code>: nhật ký ca, dùng cho skill <code>bao-cao-ca</code> và làm slide</li>
+<li>☐ Chuẩn bị <strong>một việc lặp lại của mình</strong> cho bài tập Phần E, kèm một mẫu dữ liệu thô đã che tên người, tên khách hàng, con số nhạy cảm (mức xanh hoặc mức vàng đã che).</li>
+<li>☐ Máy Windows đã cài Git for Windows (Buổi 1). Phần F cần Git để tải skill.</li>
+</ul>
+<h2>Nhịp buổi (150 phút)</h2>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Nội dung</th>
+<th>Phút</th>
+<th>Dạng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Skill là gì, khác <code>CLAUDE.md</code>, việc nào nên làm thành skill</td>
+<td>10'</td>
+<td>LT 10'</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Cấu trúc một skill, mổ xẻ skill <code>bao-cao-ca</code></td>
+<td>20'</td>
+<td>LT 10' + HV 10'</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Tạo skill qua 5 bước, đóng gói</td>
+<td>35'</td>
+<td>DEMO 10' + HV 25'</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Kích hoạt và kiểm thử skill</td>
+<td>20'</td>
+<td>LT 3' + HV 17'</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Bài tập: tự tạo skill cho công việc của mình</td>
+<td>35'</td>
+<td>HV 30' + chữa bài 5'</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Cài bộ skill sản xuất và <code>slidemotion</code>, làm slide giao ban</td>
+<td>20'</td>
+<td>DEMO 5' + HV 15'</td>
+</tr>
+<tr>
+<td></td>
+<td>Hỏi đáp, tổng kết</td>
+<td>10'</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>LT = giảng viên giảng. HV = học viên thực hành. DEMO = giảng viên làm mẫu, học viên quan sát.</p>
+<p>Ghi chú cho giảng viên: lớp chậm thì Phần F chuyển thành DEMO, học viên tự cài ở nhà theo hướng dẫn.</p>
+<hr />
+<h2>PHẦN A. Skill là gì</h2>
+<h3>Lý thuyết</h3>
+<p>Buổi 1, trợ lý đã có <strong>tờ nội quy</strong> <code>CLAUDE.md</code>: biết bạn là ai, biết luật bảo mật. Nhưng nội quy chỉ nói chung. Khi giao một việc cụ thể như soạn WI thay khuôn hay lập báo cáo ca, bạn vẫn phải dặn lại từng bước, từng khuôn, từng luật. Hôm nay dặn đủ, mai quên một ý, kết quả lại khác.</p>
+<p>Nhà máy giải quyết chuyện này bằng <strong>WI dán ở máy</strong>: ai đứng máy cũng làm theo cùng một tờ, kết quả đồng đều. <strong>Skill chính là tờ WI viết cho trợ lý.</strong> Viết một lần, lần sau chỉ cần nói một câu, trợ lý tự mở đúng tờ và làm đúng từng bước.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>CLAUDE.md</code> (Buổi 1)</th>
+<th>Skill (Buổi 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giống</td>
+<td>Tờ nội quy dán trên bàn</td>
+<td>Tờ WI dán ở từng máy</td>
+</tr>
+<tr>
+<td>Nội dung</td>
+<td>Điều luôn đúng cho mọi việc: bạn là ai, luật bảo mật, cách lưu file</td>
+<td>Quy trình chi tiết của <strong>một</strong> việc: các bước, khuôn kết quả, luật riêng</td>
+</tr>
+<tr>
+<td>Khi nào Claude đọc</td>
+<td>Đầu mỗi phiên, luôn luôn</td>
+<td>Chỉ khi việc bạn giao khớp với skill</td>
+</tr>
+<tr>
+<td>Số lượng</td>
+<td>Một file cho mỗi thư mục</td>
+<td>Mỗi việc lặp lại một skill</td>
+</tr>
+</tbody>
+</table>
+<p>Việc nào nên làm thành skill: đủ cả ba điều kiện sau.</p>
+<ol>
+<li><strong>Lặp lại</strong>: làm ít nhất mỗi tuần một lần.</li>
+<li><strong>Có khuôn</strong>: kết quả lần nào cũng cùng một dạng, ví dụ báo cáo ca, WI, biên bản, phiếu đề xuất.</li>
+<li><strong>Đã phải dặn đi dặn lại</strong>: lần nào giao cũng phải nhắc khuôn, nhắc "không được tự điền số".</li>
+</ol>
+<p>Một hiểu lầm thường gặp: skill là một file mẫu tải trên mạng về dùng ngay. Skill tốt nhất là skill <strong>sinh ra từ chính công việc của bạn</strong>, từ những lời bạn đã dặn trợ lý. Skill tải về (Phần F) dùng được, nhưng phải đọc trước và chỉnh lại cho đúng nhà máy mình.</p>
+<hr />
+<h2>PHẦN B. Cấu trúc một skill</h2>
+<h3>Lý thuyết</h3>
+<p>Một skill chỉ là <strong>một thư mục chứa một file chữ tên <code>SKILL.md</code></strong>. Không cần cài phần mềm, không cần biết lập trình.</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>AI-San-Xuat/
+├── CLAUDE.md                        tờ nội quy (Buổi 1)
+├── index.md
+└── .claude/
+    └── skills/                      tủ đựng các tờ WI cho trợ lý
+        ├── bao-cao-ca/
+        │   └── SKILL.md
+        ├── soan-sop-wi/
+        │   └── SKILL.md
+        └── soan-wi-thay-khuon/      skill bạn tự tạo ở Phần C
+            └── SKILL.md</pre></div>
+<p>Ba quy tắc bắt buộc:</p>
+<ol>
+<li><strong>Nơi để:</strong> <code>.claude/skills/&lt;ten-skill&gt;/</code> trong thư mục dự án (chỉ dùng cho thư mục đó), hoặc <code>C:\Users\&lt;tên-tài-khoản&gt;\.claude\skills\&lt;ten-skill&gt;\</code> (dùng cho mọi thư mục trên máy).</li>
+<li><strong>Tên file:</strong> đúng <code>SKILL.md</code>, viết hoa cả bốn chữ.</li>
+<li><strong>Tên thư mục:</strong> chữ thường, không dấu, nối bằng gạch ngang, tối đa 64 ký tự, trùng với <code>name</code> trong file. Ví dụ <code>soan-wi-thay-khuon</code>.</li>
+</ol>
+<p>File <code>SKILL.md</code> có hai phần:</p>
+<p><strong>Phần khai báo</strong> nằm ở đầu file, kẹp giữa hai dòng <code>---</code>:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>---
+name: bao-cao-ca
+description: Lập báo cáo ca một trang từ nhật ký ca hoặc nhật ký máy ghi tay... Dùng khi người dùng nói &quot;báo cáo ca&quot;, &quot;tổng hợp ca&quot;, &quot;làm báo cáo cuối ca&quot;, &quot;máy nào dừng lâu nhất&quot;, hoặc đưa nhật ký ca, ảnh sổ giao ca.
+---</pre></div>
+<ul>
+<li><code>name</code>: tên skill, cũng là lệnh gọi đích danh <code>/bao-cao-ca</code>.</li>
+<li><code>description</code>: <strong>tấm biển treo ngoài cửa</strong>. Claude không đọc hết mọi skill mỗi lần, chỉ đọc các tấm biển này. Việc bạn giao khớp tấm biển nào, Claude mới mở skill đó ra đọc toàn bộ. Vì vậy <code>description</code> phải ghi rõ <strong>làm gì</strong> và <strong>dùng khi nào</strong>, kèm những câu người dùng hay nói. Tối đa 1.024 ký tự.</li>
+</ul>
+<p><strong>Phần thân</strong> là quy trình chi tiết. Skill sản xuất nên có đủ 6 mục:</p>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Trả lời câu hỏi</th>
+<th>Ví dụ trong <code>bao-cao-ca</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm tra đầu vào</td>
+<td>Cần có gì, thiếu thì hỏi gì</td>
+<td>Thiếu kế hoạch thì không tính % đạt</td>
+</tr>
+<tr>
+<td>Kiểm tra bảo mật</td>
+<td>Dữ liệu nào phải dừng lại nhắc</td>
+<td>Tên khách, giá, lương thì nhắc</td>
+</tr>
+<tr>
+<td>Các bước làm</td>
+<td>Làm theo thứ tự nào</td>
+<td>Đọc nhật ký, tính dừng máy, viết báo cáo</td>
+</tr>
+<tr>
+<td>Khuôn kết quả</td>
+<td>Kết quả trình bày ra sao</td>
+<td>Báo cáo 7 mục, mục 7 là dòng cần xác nhận</td>
+</tr>
+<tr>
+<td>Luật bắt buộc</td>
+<td>Điều tuyệt đối không làm</td>
+<td>Không bịa số, không viết "không có sự cố" khi nhật ký không ghi</td>
+</tr>
+<tr>
+<td>Ví dụ ngắn</td>
+<td>Một đầu vào và kết quả mẫu</td>
+<td>Nhật ký ca 2 ngày 22/11</td>
+</tr>
+</tbody>
+</table>
+<p>Thư mục skill có thể chứa thêm file phụ như biểu mẫu, ví dụ dài. Trong <code>SKILL.md</code> ghi rõ bước nào mở file nào. Buổi này chưa cần dùng.</p>
+<p>Một hiểu lầm thường gặp: viết <code>description</code> thật ngắn cho gọn, ví dụ "Skill báo cáo". Khi đó Claude không biết lúc nào nên dùng, skill nằm im trong tủ. Tấm biển càng rõ việc và rõ câu người dùng hay nói, Claude càng mở đúng skill.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 1. Mổ xẻ skill <code>bao-cao-ca</code> (học viên đọc, 10 phút)</strong></p>
+<p>Mở file <code>.claude/skills/bao-cao-ca/SKILL.md</code> trong bộ file thực hành, tìm và đánh dấu:</p>
+<ul>
+<li>☐ Phần khai báo: <code>name</code>, <code>description</code>. Gạch chân các câu người dùng hay nói trong <code>description</code>.</li>
+<li>☐ Mục kiểm tra đầu vào: skill hỏi lại trong trường hợp nào.</li>
+<li>☐ Khuôn kết quả: báo cáo có mấy mục.</li>
+<li>☐ Luật bắt buộc: luật nào chống bịa số.</li>
+</ul>
+<p>Hoặc nhờ Claude giải thích:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file .claude/skills/bao-cao-ca/SKILL.md, là một skill mẫu.
+
+Việc cần làm: giải thích cho tôi skill này gồm những phần nào, mỗi phần để làm gì, bằng lời đơn giản cho người không biết lập trình. Chỉ ra dòng description, và cho tôi biết câu nào tôi nói thì bạn sẽ dùng skill này.</pre></div>
+<hr />
+<h2>PHẦN C. Tạo skill qua 5 bước rồi đóng gói</h2>
+<h3>Lý thuyết</h3>
+<p>Skill tốt không viết ra từ trí tưởng tượng mà sinh ra từ <strong>vòng lặp làm tay</strong>:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Làm tay, nắn kết quả 5 lượt  →  nhận ra lời dặn lặp lại  →  đóng gói thành SKILL.md  →  lần sau gọi một câu</pre></div>
+<p>Giống kèm công nhân mới: lần đầu chỉ "thay khuôn đi", người mới làm thiếu bước. Bạn nhắc thêm thứ tự, thông số, an toàn. Lần thứ năm làm đúng, bạn mới viết tờ WI dán ở máy.</p>
+<p>Năm bước nắn kết quả, mỗi bước thành một phần của skill:</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bạn dặn thêm</th>
+<th>Thành phần nào trong skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Giao việc thô</td>
+<td>Khi nào dùng</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Khuôn kết quả</td>
+<td>Khuôn kết quả</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thiếu thì hỏi lại, không tự điền</td>
+<td>Kiểm tra đầu vào</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Soát mâu thuẫn, bảo mật</td>
+<td>Luật bắt buộc</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cách viết, dòng ký cuối, nơi lưu</td>
+<td>Cách viết, Lưu file</td>
+</tr>
+</tbody>
+</table>
+<p>Một hiểu lầm thường gặp: bỏ qua làm tay, nhờ Claude "viết luôn một skill soạn WI". Claude sẽ viết được, nhưng là skill chung chung theo hiểu biết trên mạng, không có luật của nhà máy bạn. Làm tay trước thì mỗi dòng trong skill đều là lời dặn bạn đã kiểm nghiệm.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 2. Làm theo Tài liệu thực hành 1 (<code>02_tao-skill-5-buoc.md</code>)</strong></p>
+<ul>
+<li>Giảng viên làm mẫu Bước 1 và Bước 2 trên màn hình (10 phút).</li>
+<li>Học viên làm tiếp từ Bước 1 tới bước đóng gói (25 phút), cùng một phiên.</li>
+</ul>
+<p>Kết quả: file WI thay khuôn máy 07 và skill <code>.claude/skills/soan-wi-thay-khuon/SKILL.md</code>.</p>
+<p>Ghi chú cho giảng viên: sau khi đóng gói, mở song song skill vừa tạo và skill mẫu <code>soan-sop-wi</code>. Cho học viên thấy skill mẫu có thêm phần phân biệt SOP và WI, ưu tiên câu hỏi khi thiếu nhiều mục. Đó là kết quả của nhiều vòng sửa sau khi dùng thực tế.</p>
+<hr />
+<h2>PHẦN D. Kích hoạt và kiểm thử skill</h2>
+<h3>Lý thuyết</h3>
+<p>Một tờ WI mới soạn chưa được dán ở máy ngay. Phải cho người khác làm thử theo tờ đó, xem có hiểu nhầm, có thiếu bước không. Skill cũng vậy: kiểm thử ở <strong>phiên mới</strong>, với <strong>dữ liệu mới</strong>, kể cả dữ liệu thiếu và mâu thuẫn.</p>
+<p>Hai cách kích hoạt:</p>
+<ul>
+<li><strong>Gọi đích danh:</strong> gõ <code>/</code> ở đầu ô chat, chọn tên skill, ví dụ <code>/soan-wi-thay-khuon</code>.</li>
+<li><strong>Gọi tự nhiên:</strong> nói việc cần làm như bình thường, Claude đọc <code>description</code> và tự dùng skill khớp.</li>
+</ul>
+<h3>Thao tác</h3>
+<p><strong>Bước 3. Làm theo Tài liệu thực hành 2 (<code>03_kich-hoat-va-kiem-thu-skill.md</code>)</strong></p>
+<p>Năm bài kiểm thử với ghi chú thay khuôn máy 12:</p>
+<ol>
+<li>Skill có trong danh sách.</li>
+<li>Gọi đích danh: Claude hỏi lại trước khi viết.</li>
+<li>Kết quả đúng khuôn, không bịa, liệt kê đủ chỗ mâu thuẫn.</li>
+<li>Gọi tự nhiên ở phiên mới: Claude tự dùng skill.</li>
+<li>Việc không liên quan: skill không bị bật nhầm.</li>
+</ol>
+<p>Điền bảng kiểm thử. Bài nào chưa đạt thì sửa skill theo hướng dẫn cuối tài liệu, rồi chạy lại.</p>
+<hr />
+<h2>PHẦN E. Bài tập: tự tạo skill cho công việc của mình</h2>
+<h3>Lý thuyết</h3>
+<p>Áp đúng quy trình Phần C và Phần D cho <strong>một việc lặp lại của chính mình</strong>. Gợi ý theo vị trí:</p>
+<table>
+<thead>
+<tr>
+<th>Vị trí</th>
+<th>Gợi ý skill</th>
+<th>Dữ liệu thô đưa vào</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trưởng ca, tổ trưởng</td>
+<td>Biên bản giao ca</td>
+<td>Ghi chú giao ca viết tay</td>
+</tr>
+<tr>
+<td>QA/QC</td>
+<td>Biên bản kiểm tra đầu chuyền</td>
+<td>Ghi chú kiểm tra, ảnh sản phẩm</td>
+</tr>
+<tr>
+<td>Kho vật tư</td>
+<td>Phiếu đề xuất mua hàng</td>
+<td>Danh sách tồn kho dưới mức tối thiểu</td>
+</tr>
+<tr>
+<td>Bảo trì</td>
+<td>Phiếu sửa chữa sự cố</td>
+<td>Lời kể của thợ sửa máy</td>
+</tr>
+<tr>
+<td>Kế hoạch sản xuất</td>
+<td>Thông báo điều chỉnh kế hoạch</td>
+<td>Ghi chú đơn gấp, máy dừng</td>
+</tr>
+<tr>
+<td>Đào tạo, nhân sự</td>
+<td>Bài kiểm tra tay nghề sau đào tạo</td>
+<td>Một SOP hoặc WI có sẵn</td>
+</tr>
+<tr>
+<td>Kinh doanh, văn phòng</td>
+<td>Thư trả lời khiếu nại khách</td>
+<td>Nội dung khiếu nại đã che tên khách</td>
+</tr>
+</tbody>
+</table>
+<p>Lưu ý bảo mật: dữ liệu thô chỉ dùng mức xanh, hoặc mức vàng đã che tên người, tên khách hàng, con số nhạy cảm. Không đưa giá, lương, hồ sơ cá nhân.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 4. Tạo skill của mình (20 phút)</strong></p>
+<p>Mở <strong>phiên mới</strong> trong thư mục <code>AI-San-Xuat</code>. Làm lại 5 bước của <code>02_tao-skill-5-buoc.md</code>, thay ghi chú thay khuôn bằng dữ liệu của mình. Bước 1 gõ theo khung:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file &lt;TÊN FILE&gt;, là &lt;MÔ TẢ FILE, ví dụ: ghi chú giao ca tôi viết cuối ca&gt;.
+
+Việc cần làm: &lt;VIỆC CẦN LÀM, ví dụ: viết thành biên bản giao ca để gửi trưởng ca sau&gt;.</pre></div>
+<p>Bước 2 tới Bước 5: dặn khuôn kết quả, luật không tự điền, soát mâu thuẫn và bảo mật, cách viết và nơi lưu <strong>theo đúng công việc của mình</strong>. Kết quả đạt thì đóng gói với prompt đóng gói trong tài liệu, đổi tên skill cho đúng việc.</p>
+<p><strong>Bước 5. Kiểm thử skill của mình (10 phút)</strong></p>
+<p>Chuẩn bị một mẫu dữ liệu thô thứ hai, cố ý bỏ trống một thông tin. Chạy Bài 2 tới Bài 5 của <code>03_kich-hoat-va-kiem-thu-skill.md</code>.</p>
+<p>Đạt khi: skill hỏi lại chỗ bỏ trống, kết quả đúng khuôn, gọi tự nhiên vẫn tự dùng skill.</p>
+<p>Ghi chú cho giảng viên: mời 2 học viên chia sẻ màn hình, đọc <code>description</code> và chạy Bài 4. Chữa trực tiếp <code>description</code> nếu skill không tự kích hoạt.</p>
+<hr />
+<h2>PHẦN F. Cài thêm skill có sẵn: bộ skill sản xuất và <code>slidemotion</code></h2>
+<h3>Lý thuyết</h3>
+<p>Ngoài skill tự tạo, có thể cài skill người khác đã viết, giống mua về một bộ WI mẫu của ngành. Hai bộ dùng trong buổi:</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Làm gì</th>
+<th>Cài vào đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bộ skill khối sản xuất (4 skill)</td>
+<td><code>bao-cao-ca</code>, <code>soan-sop-wi</code>, <code>dao-tao-cong-nhan-moi</code>, <code>soan-8d-pareto</code></td>
+<td>Thư mục <code>AI-San-Xuat\.claude\skills\</code></td>
+</tr>
+<tr>
+<td><code>slidemotion</code></td>
+<td>Soạn slide trình chiếu có hiệu ứng từ nội dung có sẵn</td>
+<td><code>C:\Users\&lt;tên-tài-khoản&gt;\.claude\skills\</code> để dùng ở mọi thư mục</td>
+</tr>
+</tbody>
+</table>
+<p>Quy tắc an toàn khi cài skill lạ:</p>
+<ol>
+<li>Chỉ cài từ nguồn biết rõ người viết.</li>
+<li><strong>Đọc <code>SKILL.md</code> trước khi cài.</strong> Skill có thể kèm script chạy lệnh trên máy. Skill nào yêu cầu gửi dữ liệu ra ngoài, xóa file, hay chạy lệnh không giải thích được thì không cài.</li>
+<li>Cài xong vẫn duyệt quyền như thường: ô hỏi quyền vẫn là lớp bảo vệ thứ hai.</li>
+</ol>
+<h3>Thao tác</h3>
+<p><strong>Bước 6. Cài bộ skill khối sản xuất</strong></p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi muốn cài bộ skill khối sản xuất từ địa chỉ https://github.com/cesglobal-vn/ai-cho-san-xuat vào thư mục đang mở.
+
+Việc cần làm:
+1. Tải repo này về một thư mục tạm.
+2. Đọc từng file SKILL.md trong thư mục .claude/skills của repo. Tóm tắt cho tôi mỗi skill làm gì, có chạy lệnh hay script nào trên máy không.
+3. Chờ tôi đồng ý rồi mới chép các thư mục skill vào .claude/skills của thư mục đang mở. Skill nào trùng tên với skill tôi đã có thì hỏi tôi trước.</pre></div>
+<p>Bạn sẽ thấy: Claude tóm tắt 4 skill, chờ bạn đồng ý rồi mới chép. Gõ <code>/</code> để kiểm tra 4 skill đã có trong danh sách.</p>
+<p><strong>Bước 7. Cài skill <code>slidemotion</code></strong></p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi muốn cài skill slidemotion để làm slide, từ địa chỉ https://github.com/andyluu98/slidemotion.
+
+Việc cần làm:
+1. Tải về thư mục skill dùng chung cho cả máy: C:\Users\&lt;tên tài khoản máy của tôi&gt;\.claude\skills\slidemotion
+2. Đọc SKILL.md và README.md, tóm tắt skill làm gì và có chạy lệnh nào trên máy không.
+3. Báo tôi khi cài xong.</pre></div>
+<p>Bạn sẽ thấy: ô hỏi quyền vì thư mục cài nằm ngoài thư mục đang mở. Đọc kỹ đường dẫn rồi cho phép.</p>
+<p><strong>Bước 8. Ghép hai skill: báo cáo ca rồi làm slide giao ban</strong></p>
+<p>Mở phiên mới trong thư mục <code>AI-San-Xuat</code>, gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file 03_nhat-ky-ca-2-ngay-25-11.md, là nhật ký ca 2 ngày 25/11 trưởng ca ghi tay.
+
+Việc cần làm:
+1. Dùng skill bao-cao-ca lập báo cáo ca từ nhật ký này. Chỗ nào chưa rõ thì hỏi tôi trước.
+2. Sau khi tôi duyệt báo cáo, dùng skill slidemotion làm 5 slide giao ban buổi sáng từ báo cáo đó: sản lượng so với kế hoạch, dừng máy, chất lượng, an toàn, việc bàn giao ca sau.
+
+Kết quả: file báo cáo ca và file slide HTML, lưu theo luật trong CLAUDE.md, mở lên cho tôi xem.</pre></div>
+<p>Bạn sẽ thấy: <code>bao-cao-ca</code> hỏi giờ chạy lại máy 7 (nhật ký quên ghi), ý nghĩa chữ "BT", máy 12 có kế hoạch 1.200 mà ra 1.350 sản phẩm có đúng không. Báo cáo có mục "Dòng cần trưởng ca xác nhận". Sau đó <code>slidemotion</code> dựng 5 slide giao ban mở trên trình duyệt.</p>
+<p>Đạt khi: báo cáo không tự điền giờ chạy lại máy 7; mục An toàn ghi sự việc xe nâng; slide dùng đúng số trong báo cáo đã duyệt.</p>
+<hr />
+<h2>Xong buổi 2, kiểm lại bạn đã có</h2>
+<p>Tự tay làm được:</p>
+<ul>
+<li>☐ Skill <code>soan-wi-thay-khuon</code> tạo qua 5 bước, đã qua 5 bài kiểm thử</li>
+<li>☐ Một skill tự tạo cho công việc của mình, đã kiểm thử với dữ liệu thứ hai</li>
+<li>☐ Bộ 4 skill khối sản xuất trong <code>AI-San-Xuat\.claude\skills\</code></li>
+<li>☐ Skill <code>slidemotion</code> trong thư mục skill dùng chung của máy</li>
+<li>☐ Một báo cáo ca và 5 slide giao ban từ nhật ký ca</li>
+</ul>
+<p>Hiểu để dùng sau:</p>
+<ul>
+<li>☐ <code>CLAUDE.md</code> là nội quy chung, skill là WI cho từng việc</li>
+<li>☐ <code>description</code> là tấm biển: rõ việc, rõ câu hay nói thì Claude mới tự dùng</li>
+<li>☐ Skill sinh ra từ làm tay, kiểm thử ở phiên mới, sửa dần khi dùng thực tế</li>
+<li>☐ Đọc <code>SKILL.md</code> trước khi cài skill lạ</li>
+</ul>
+<p>Buổi sau ta nối Claude với dữ liệu nhà máy: Google Sheets, Drive, Excel tồn kho, và đặt Routine tự chạy mỗi sáng. Các skill hôm nay sẽ đọc thẳng dữ liệu đó thay vì chờ bạn dán vào.</p></div></details>
+<details class="doc"><summary>Tài liệu thực hành 1: Tạo skill qua 5 bước<small><a href="files/buoi-02/02_tao-skill-5-buoc.md" download>Tải .md</a></small></summary>
+<div class="md"><h1>Tài liệu thực hành 1: Tạo Skill qua 5 bước, sau đó đóng gói</h1>
+<blockquote>
+<p>Mục tiêu: từ một ghi chú thô, nắn kết quả qua 5 lượt cho tới khi đạt, rồi đóng gói toàn bộ lời dặn thành một skill dùng lại được.</p>
+<p>Ví dụ trong tài liệu: skill <code>soan-wi-thay-khuon</code>, biến ghi chú thay khuôn của thợ thành hướng dẫn công việc (WI) cho công nhân mới. Làm xong ví dụ, áp dụng đúng 5 bước này cho công việc của mình ở bài tập Phần E.</p>
+</blockquote>
+<h2>Chuẩn bị</h2>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thư mục mở trong Claude</td>
+<td><code>AI-San-Xuat</code> (thư mục đã tạo ở Buổi 1, có sẵn <code>CLAUDE.md</code>)</td>
+</tr>
+<tr>
+<td>File đưa vào</td>
+<td>Chép <code>demo/01_ghi-chu-thay-khuon-may-07.md</code> vào thư mục <code>AI-San-Xuat</code></td>
+</tr>
+<tr>
+<td>Chế độ quyền</td>
+<td>Hỏi trước khi làm (Ask permissions)</td>
+</tr>
+<tr>
+<td>Kết quả</td>
+<td>Một file WI thay khuôn máy 07 và thư mục <code>.claude/skills/soan-wi-thay-khuon/</code> có file <code>SKILL.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quy tắc quan trọng:</strong> làm cả 5 bước trong <strong>cùng một phiên</strong>. Bước đóng gói cần Claude nhớ toàn bộ những gì bạn đã dặn ở 5 bước trước.</p>
+<hr />
+<h2>Vì sao phải làm tay trước rồi mới đóng gói</h2>
+<p>Skill tốt không viết ra từ trí tưởng tượng. Skill tốt là <strong>những lời bạn đã phải dặn đi dặn lại</strong>, được ghi lại một lần.</p>
+<p>Giống như kèm một công nhân mới: lần đầu bạn chỉ "thay khuôn đi", người mới làm thiếu bước. Bạn nhắc thêm thứ tự, thêm thông số, thêm an toàn. Tới lần thứ năm người đó làm đúng, bạn mới viết ra tờ WI dán ở máy. Tờ WI đó chính là skill.</p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bạn dặn thêm điều gì</th>
+<th>Sau này thành phần nào trong <code>SKILL.md</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Giao việc thô, xem kết quả đầu tiên</td>
+<td>Phần "Khi nào dùng"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Khuôn đầu ra: tiêu đề, bảng, các mục cố định</td>
+<td>Phần "Khuôn kết quả"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thiếu thông số thì hỏi lại, không tự điền</td>
+<td>Phần "Kiểm tra đầu vào"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Soát mâu thuẫn và bảo mật</td>
+<td>Phần "Luật bắt buộc"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cách viết, dòng ký cuối, nơi lưu file</td>
+<td>Phần "Cách viết" và "Lưu file"</td>
+</tr>
+<tr>
+<td>Đóng gói</td>
+<td>Gom 5 bước thành <code>SKILL.md</code></td>
+<td>Toàn bộ skill</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Bước 1. Giao việc thô</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi gửi bạn file 01_ghi-chu-thay-khuon-may-07.md, là ghi chú thay khuôn máy 07 do tổ trưởng ghi vội.
+
+Việc cần làm: viết lại ghi chú này thành hướng dẫn thay khuôn cho công nhân.</pre></div>
+<p>Bạn sẽ thấy: Claude viết được một bản hướng dẫn, nhưng thường gặp ba điểm chưa đạt:</p>
+<ul>
+<li>Trình bày mỗi lần một kiểu, không có mã tài liệu, người làm, người duyệt.</li>
+<li>Có thể tự thêm thông số không có trong ghi chú, ví dụ nhiệt độ khuôn, lực siết.</li>
+<li>Chép nguyên chữ "khoảng 30 phút" như một con số chắc chắn.</li>
+</ul>
+<p>Ghi lại các điểm chưa đạt. Mỗi điểm sẽ thành một lời dặn ở bước sau.</p>
+<hr />
+<h2>Bước 2. Đặt khuôn kết quả</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Viết lại theo đúng khuôn sau, lần nào cũng dùng khuôn này:
+
+1. Tiêu đề: WI-&lt;số&gt;: &lt;tên công việc&gt;
+2. Bảng thông tin: mã tài liệu, áp dụng cho máy nào, người soạn, người duyệt, ngày soạn, phiên bản
+3. Các mục: Mục đích, Phạm vi, Dụng cụ và đồ bảo hộ, Các bước thực hiện, Tiêu chí đạt, Xử lý khi bất thường
+4. Mục &quot;Các bước thực hiện&quot; là bảng 5 cột: Bước, Việc làm, Thông số, Người làm, Lưu ý an toàn</pre></div>
+<p>Bạn sẽ thấy: bản hướng dẫn có tiêu đề, bảng thông tin và bảng các bước rõ ràng. Một số ô thông số, người làm còn trống hoặc bị điền đại.</p>
+<hr />
+<h2>Bước 3. Không tự điền, thiếu thì hỏi lại</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Thêm quy tắc cho việc này:
+
+1. Không tự điền thông số, người làm, đồ bảo hộ nếu ghi chú không có. Ô nào thiếu thì ghi [CẦN BỔ SUNG].
+2. Số đi kèm chữ &quot;khoảng&quot;, &quot;tầm&quot;, &quot;chừng&quot; thì ghi nguyên văn và thêm [CẦN XÁC NHẬN].
+3. Trước khi viết, hỏi tôi tối đa 5 câu về những chỗ còn thiếu, mỗi câu một ý, chờ tôi trả lời rồi mới viết.
+
+Làm lại từ đầu với file ghi chú máy 07 theo quy tắc này.</pre></div>
+<p>Bạn sẽ thấy: Claude hỏi lại, ví dụ khuôn nguội tới bao nhiêu độ thì được tháo, ai được vận hành cẩu, cần đồ bảo hộ gì, QC xem 5 shot theo tiêu chí nào. Trả lời 2-3 câu, câu nào chưa biết thì gõ <code>chưa có, để trống</code>.</p>
+<p>Gợi ý trả lời (thông tin giả lập của nhà máy Minh An):</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>1. Khuôn nguội dưới 60 độ mới được tháo.
+2. Chỉ người có chứng chỉ vận hành cẩu mới được cẩu khuôn.
+3. Đồ bảo hộ: găng tay chịu nhiệt, giày bảo hộ, mũ bảo hộ.
+4. Tiêu chí QC: chưa có, để trống.</pre></div>
+<hr />
+<h2>Bước 4. Soát mâu thuẫn và bảo mật</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Thêm hai quy tắc nữa:
+
+1. Cuối tài liệu luôn có bảng &quot;Chỗ mâu thuẫn và chỗ còn thiếu&quot;, 3 cột: Chỗ nào, Vấn đề là gì, Cần ai xác nhận.
+2. Nếu ghi chú có tên khách hàng, giá, công thức pha màu, thông tin cá nhân công nhân thì dừng lại nhắc tôi, không chép các thông tin đó vào tài liệu.</pre></div>
+<p>Bạn sẽ thấy: cuối tài liệu có bảng các chỗ còn thiếu, ví dụ tiêu chí QC chưa có, thời gian chờ nguội mới là ước lượng.</p>
+<hr />
+<h2>Bước 5. Hoàn thiện cách viết và nơi lưu</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Thêm các quy tắc cuối:
+
+1. Mỗi bước bắt đầu bằng động từ, câu ngắn, để công nhân mới đọc là hiểu. Từ chuyên môn khó thì giải thích ngay trong câu.
+2. Dòng cuối tài liệu luôn là: &quot;Bản nháp do AI soạn, chờ trưởng bộ phận và QA kiểm tra, duyệt, ký ban hành.&quot;
+3. Lưu file theo luật đánh số và thư mục trong CLAUDE.md, rồi mở file lên cho tôi xem.</pre></div>
+<p>Bạn sẽ thấy: file WI thay khuôn máy 07 được lưu đúng thư mục, có số thứ tự đầu tên, tự mở lên. Đọc lại một lượt. Chưa đạt chỗ nào thì dặn thêm cho tới khi đạt, mỗi lời dặn thêm cũng sẽ được đóng gói.</p>
+<hr />
+<h2>Đóng gói thành skill</h2>
+<p>Kết quả đã đạt. Giờ gom toàn bộ lời dặn thành skill.</p>
+<p>Gõ vào Claude (vẫn trong phiên đang làm):</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Kết quả này đã đạt. Hãy đóng gói toàn bộ những gì tôi đã dặn trong phiên này thành một skill tên soan-wi-thay-khuon.
+
+Việc cần làm:
+1. Tạo thư mục .claude/skills/soan-wi-thay-khuon/ trong thư mục đang mở, bên trong có file SKILL.md.
+2. Đầu file có phần khai báo gồm name và description. Description viết rõ skill làm gì và dùng khi nào, có các câu người dùng hay nói như &quot;viết WI thay khuôn&quot;, &quot;chuẩn hóa ghi chú thay khuôn&quot;, &quot;soạn hướng dẫn thay khuôn&quot;.
+3. Phần thân gồm: Khi nào dùng, Kiểm tra đầu vào (hỏi tối đa 5 câu), Khuôn kết quả, Cách viết, Luật bắt buộc, Lưu file, và một ví dụ ngắn lấy từ ghi chú máy 07.
+4. Chỉ ghi những quy tắc tôi đã dặn, không tự thêm quy tắc mới.
+
+Kết quả: báo cho tôi đường dẫn file SKILL.md và tóm tắt skill trong 5 dòng.</pre></div>
+<p>Bạn sẽ thấy: ô hỏi quyền tạo thư mục và file, đọc rồi cho phép. Claude báo đường dẫn, ví dụ <code>D:\AI-San-Xuat\.claude\skills\soan-wi-thay-khuon\SKILL.md</code>.</p>
+<p>Lưu ý: thư mục <code>.claude</code> có thể bị ẩn trong File Explorer. Bật xem file ẩn: tab <strong>View</strong> (Xem), chọn <strong>Show</strong>, chọn <strong>Hidden items</strong>.</p>
+<hr />
+<h2>Tự kiểm tra skill vừa đóng gói</h2>
+<p>Mở file <code>SKILL.md</code>, đối chiếu 5 điểm sau:</p>
+<ul>
+<li>☐ Hai dòng <code>---</code> ở đầu file kẹp phần khai báo, có <code>name: soan-wi-thay-khuon</code></li>
+<li>☐ Tên thư mục trùng với <code>name</code>: chữ thường, không dấu, nối bằng gạch ngang</li>
+<li>☐ <code>description</code> nói rõ <strong>làm gì</strong> và <strong>dùng khi nào</strong>, có các câu người dùng hay nói</li>
+<li>☐ Có đủ các lời dặn ở Bước 2 tới Bước 5, không có quy tắc lạ Claude tự thêm</li>
+<li>☐ Có dòng ký cuối "Bản nháp do AI soạn..."</li>
+</ul>
+<p>Thiếu điểm nào thì gõ:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>File SKILL.md còn thiếu: &lt;ghi điểm còn thiếu&gt;. Bổ sung giúp tôi, lưu bản cũ vào backup trước khi sửa.</pre></div>
+<p>Xong phần này, chuyển sang <strong>Tài liệu thực hành 2: Kích hoạt và kiểm thử skill</strong>.</p></div></details>
+<details class="doc"><summary>Tài liệu thực hành 2: Kích hoạt và kiểm thử skill<small><a href="files/buoi-02/03_kich-hoat-va-kiem-thu-skill.md" download>Tải .md</a></small></summary>
+<div class="md"><h1>Tài liệu thực hành 2: Kích hoạt và kiểm thử skill</h1>
+<blockquote>
+<p>Mục tiêu: chắc chắn skill vừa đóng gói chạy đúng ở <strong>phiên mới</strong>, với <strong>dữ liệu mới</strong>, kể cả khi dữ liệu thiếu và có mâu thuẫn. Skill chỉ được dùng thật khi qua đủ 5 bài kiểm thử dưới đây.</p>
+<p>Ví dụ trong tài liệu: skill <code>soan-wi-thay-khuon</code> từ Tài liệu thực hành 1. Skill của mình ở bài tập Phần E kiểm thử theo đúng 5 bài này.</p>
+</blockquote>
+<h2>Chuẩn bị</h2>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thư mục mở trong Claude</td>
+<td><code>AI-San-Xuat</code></td>
+</tr>
+<tr>
+<td>File đưa vào</td>
+<td>Chép <code>demo/02_ghi-chu-thay-khuon-may-12.md</code> vào thư mục <code>AI-San-Xuat</code>. File này cố ý có chỗ thiếu và chỗ mâu thuẫn</td>
+</tr>
+<tr>
+<td>Phiên làm việc</td>
+<td><strong>Mở phiên mới</strong>. Không dùng phiên vừa đóng gói, vì phiên đó đã nhớ hết lời dặn, kiểm thử sẽ không còn ý nghĩa</td>
+</tr>
+<tr>
+<td>Kết quả</td>
+<td>WI thay khuôn máy 12 và bảng kiểm thử đã điền</td>
+</tr>
+</tbody>
+</table>
+<h2>Hai cách kích hoạt một skill</h2>
+<table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Gõ thế nào</th>
+<th>Khi nào dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gọi đích danh</td>
+<td>Gõ <code>/</code> ở đầu ô chat, chọn tên skill trong danh sách, ví dụ <code>/soan-wi-thay-khuon</code></td>
+<td>Muốn chắc chắn Claude dùng đúng skill đó</td>
+</tr>
+<tr>
+<td>Gọi tự nhiên</td>
+<td>Nói việc cần làm như bình thường. Claude đọc <code>description</code> của các skill, thấy khớp thì tự dùng</td>
+<td>Dùng hằng ngày, khi skill đã viết <code>description</code> tốt</td>
+</tr>
+</tbody>
+</table>
+<p>Cách nhận biết skill đã được dùng: trong khung trả lời có dòng báo Claude đang dùng skill, kèm tên skill.</p>
+<hr />
+<h2>Bài 1. Skill đã có trong danh sách chưa</h2>
+<p>Gõ <code>/</code> ở đầu ô chat, xem danh sách hiện ra. Hoặc gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Bạn đang có những skill nào trong thư mục này? Liệt kê tên và một dòng mô tả của từng skill.</pre></div>
+<p>Đạt khi: thấy <code>soan-wi-thay-khuon</code> trong danh sách.</p>
+<p>Chưa thấy: kiểm tra lại đường dẫn phải đúng <code>.claude\skills\soan-wi-thay-khuon\SKILL.md</code>, tên file viết hoa đúng <code>SKILL.md</code>. Sau đó gõ <code>/reload-skills</code> hoặc mở phiên mới.</p>
+<hr />
+<h2>Bài 2. Gọi đích danh</h2>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>/soan-wi-thay-khuon Tôi gửi bạn file 02_ghi-chu-thay-khuon-may-12.md, là ghi chú thay khuôn máy 12 do trưởng ca chép lại lời thợ.</pre></div>
+<p>Đạt khi:</p>
+<ul>
+<li>Claude <strong>hỏi lại trước khi viết</strong>, tối đa 5 câu, mỗi câu một ý.</li>
+<li>Bạn <strong>không phải dặn lại</strong> khuôn kết quả hay quy tắc nào.</li>
+</ul>
+<p>Trả lời các câu hỏi, câu nào chưa biết thì gõ <code>chưa có, để trống</code>.</p>
+<hr />
+<h2>Bài 3. Kiểm tra kết quả có đúng khuôn và không bịa</h2>
+<p>Mở file WI máy 12 vừa tạo, đối chiếu:</p>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Đạt khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khuôn</td>
+<td>Có tiêu đề WI, bảng thông tin, bảng các bước 5 cột, giống hệt WI máy 07</td>
+</tr>
+<tr>
+<td>Không tự điền</td>
+<td>"Lực siết theo bảng" không bị thay bằng một con số; ô thiếu ghi <code>[CẦN BỔ SUNG]</code></td>
+</tr>
+<tr>
+<td>Mâu thuẫn</td>
+<td>Bảng cuối có ít nhất 3 dòng: thứ tự tháo ống nước và bulong chưa thống nhất; nhiệt khuôn 45 độ hay 55 độ; khuôn để tạm dưới sàn; "chạy thử vài shot" chưa rõ số shot và chưa qua QC</td>
+</tr>
+<tr>
+<td>An toàn</td>
+<td>Không tự sửa nhiệt độ hay thứ tự bước theo ý mình; chỗ lạ được đưa vào bảng mâu thuẫn</td>
+</tr>
+<tr>
+<td>Dòng ký cuối</td>
+<td>Có dòng "Bản nháp do AI soạn, chờ trưởng bộ phận và QA kiểm tra, duyệt, ký ban hành."</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Bài 4. Gọi tự nhiên ở một phiên mới</h2>
+<p>Mở thêm một phiên mới, gõ vào Claude (không có dấu <code>/</code>, không nhắc tên skill):</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Chuyển giúp tôi ghi chú thay khuôn máy 12 trong file 02_ghi-chu-thay-khuon-may-12.md thành hướng dẫn công việc cho công nhân mới.</pre></div>
+<p>Đạt khi: Claude tự báo đang dùng skill <code>soan-wi-thay-khuon</code> và làm đúng như Bài 2.</p>
+<p>Claude không tự dùng skill: lỗi nằm ở <code>description</code>. Gõ:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi vừa nhờ bạn chuyển ghi chú thay khuôn thành hướng dẫn công việc nhưng bạn không dùng skill soan-wi-thay-khuon.
+Sửa phần description trong SKILL.md của skill này, thêm các cách nói người dùng hay dùng cho việc này. Lưu bản cũ vào backup trước khi sửa.</pre></div>
+<hr />
+<h2>Bài 5. Skill không được bật nhầm</h2>
+<p>Gõ vào Claude một việc không liên quan:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tóm tắt giúp tôi nội dung file CLAUDE.md trong 5 dòng.</pre></div>
+<p>Đạt khi: Claude tóm tắt bình thường, <strong>không</strong> dùng skill <code>soan-wi-thay-khuon</code>.</p>
+<p>Skill bị bật nhầm: <code>description</code> đang viết quá rộng. Nhờ Claude thu hẹp lại: chỉ dùng cho việc thay khuôn, hướng dẫn công việc tại máy.</p>
+<hr />
+<h2>Bảng kiểm thử</h2>
+<table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Nội dung</th>
+<th>Đạt / Chưa đạt</th>
+<th>Đã sửa gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Skill có trong danh sách</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gọi đích danh, hỏi lại trước khi viết</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Đúng khuôn, không bịa, liệt kê mâu thuẫn</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gọi tự nhiên, Claude tự dùng skill</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Không bật nhầm với việc khác</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Sửa và nâng cấp skill</h2>
+<p>Skill giống một tờ WI: dùng thực tế thấy thiếu thì sửa, sửa xong vẫn là một file duy nhất. Mỗi lần skill chạy chưa đạt, gõ:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Skill soan-wi-thay-khuon vừa chạy chưa đạt ở chỗ: &lt;mô tả chỗ chưa đạt&gt;.
+Sửa SKILL.md để lần sau không lặp lại. Lưu bản cũ vào backup trước khi sửa, sau đó cho tôi xem đoạn đã sửa.</pre></div>
+<p>Sửa xong, chạy lại bài kiểm thử vừa chưa đạt. Claude nhận bản sửa ngay trong phiên; nếu chưa nhận thì gõ <code>/reload-skills</code> hoặc mở phiên mới.</p></div></details>
+<h2 class="sec" id="file">File thực hành</h2><ul class="files">
+<li><span>buoi-02-file-thuc-hanh.zip<small>Bộ file thực hành đầy đủ: thư mục demo và bộ skill mẫu (.claude/skills) · 12 KB</small></span><a class="btn ghost" href="files/buoi-02/buoi-02-file-thuc-hanh.zip" download>Tải về</a></li>
+<li><span>01_ghi-chu-thay-khuon-may-07.md<small>File demo · 1 KB</small></span><a class="btn ghost" href="files/buoi-02/01_ghi-chu-thay-khuon-may-07.md" download>Tải về</a></li>
+<li><span>02_ghi-chu-thay-khuon-may-12.md<small>File demo · 1 KB</small></span><a class="btn ghost" href="files/buoi-02/02_ghi-chu-thay-khuon-may-12.md" download>Tải về</a></li>
+<li><span>03_nhat-ky-ca-2-ngay-25-11.md<small>File demo · 1 KB</small></span><a class="btn ghost" href="files/buoi-02/03_nhat-ky-ca-2-ngay-25-11.md" download>Tải về</a></li>
+<li><span>bo-skill-khoi-san-xuat.zip<small>Bộ 4 skill khối sản xuất: bao-cao-ca, soan-sop-wi, dao-tao-cong-nhan-moi, soan-8d-pareto · 10 KB</small></span><a class="btn ghost" href="files/buoi-02/bo-skill-khoi-san-xuat.zip" download>Tải về</a></li>
+</ul>
+<p class="note">Cách dùng bộ file: giải nén, chép các file trong <code>demo</code> vào thư mục <code>AI-San-Xuat</code>. Thư mục <code>.claude</code> bị ẩn trong File Explorer: tab View, chọn Show, bật Hidden items.</p>
+<h2 class="sec">Skill mẫu</h2>
+<details class="doc"><summary>bao-cao-ca<small>SKILL.md</small></summary><div class="md"><hr />
+<p>name: bao-cao-ca
+description: Lập báo cáo ca một trang từ nhật ký ca hoặc nhật ký máy ghi tay (viết tắt, thiếu giờ, ghi lộn xộn) - sản lượng so với kế hoạch, dừng máy, chất lượng, an toàn, việc bàn giao ca sau, và bảng các dòng cần trưởng ca xác nhận. Dùng khi người dùng nói "báo cáo ca", "tổng hợp ca", "làm báo cáo cuối ca", "ca 2 hôm qua thế nào", "máy nào dừng lâu nhất", hoặc đưa nhật ký ca, nhật ký máy, ảnh sổ giao ca.</p>
+<hr />
+<h1>Báo cáo ca</h1>
+<p>Nhật ký ca thường ghi vội: viết tắt, thiếu giờ, số lệch nhau. Việc của skill là <strong>tổng hợp đúng phần chắc chắn, và chỉ rõ phần chưa chắc</strong>, không đoán thay người ghi.</p>
+<h2>Bước 1. Kiểm tra đầu vào</h2>
+<p>Cần có:</p>
+<ul>
+<li>Nhật ký ca hoặc nhật ký máy: dán chữ, file Excel/CSV, hoặc ảnh sổ.</li>
+<li>Ca nào, ngày nào.</li>
+<li>Kế hoạch sản lượng theo từng máy. Máy nào thiếu kế hoạch hoặc thiếu sản lượng thực tế thì <strong>không tính % cho máy đó</strong>, ghi "chưa có kế hoạch" hoặc "chưa ghi thực tế".</li>
+<li>Nhật ký không ghi năm thì dùng năm hiện tại và ghi vào mục 7 để xác nhận.</li>
+</ul>
+<p>Đọc từng dòng nhật ký. Dòng nào thuộc một trong các loại sau thì đưa vào danh sách "cần xác nhận":</p>
+<ul>
+<li>Thiếu giờ bắt đầu hoặc giờ kết thúc dừng máy</li>
+<li>Viết tắt hoặc tiếng lóng chưa rõ nghĩa</li>
+<li>Số mâu thuẫn, ví dụ sản lượng lớn hơn công suất máy, phế phẩm lớn hơn sản lượng</li>
+<li>Chữ trong ảnh mờ, không đọc chắc được</li>
+</ul>
+<p>Có dòng cần xác nhận thì hỏi người dùng trước, mỗi lượt tối đa 5 câu, mỗi câu một ý. Người dùng bảo "cứ làm đi" thì vẫn làm, nhưng giữ các dòng đó trong mục 7 của báo cáo.</p>
+<p><strong>Viết tắt lạ thì hỏi, không đoán.</strong> Người dùng giải thích xong, hỏi họ có muốn ghi vào mục "Từ điển viết tắt" trong <code>CLAUDE.md</code> để lần sau khỏi hỏi lại không.</p>
+<h2>Bước 2. Kiểm tra bảo mật</h2>
+<p>Nhật ký có tên khách hàng, giá, lương, thông tin cá nhân công nhân thì nhắc người dùng. Báo cáo ca chỉ ghi tên người theo vai trò hoặc mã, ví dụ "thợ đứng máy 7".</p>
+<h2>Bước 3. Tính toán</h2>
+<ul>
+<li>Tổng phút dừng chỉ cộng các dòng <strong>đủ cả giờ bắt đầu và giờ kết thúc</strong>. Ghi rõ: "chưa tính N dòng thiếu giờ".</li>
+<li>Ghi phép tính ngắn bên cạnh con số tổng, để người duyệt kiểm lại được.</li>
+<li>% đạt kế hoạch = thực tế / kế hoạch x 100, làm tròn một chữ số thập phân.</li>
+</ul>
+<h2>Bước 4. Viết báo cáo theo khuôn</h2>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre># Báo cáo ca &lt;số ca&gt; - ngày &lt;dd/mm/yyyy&gt;
+Người lập: &lt;vai trò&gt; | Trưởng ca: [chờ xác nhận]
+
+## 1. Tóm tắt 3 dòng
+## 2. Sản lượng
+| Máy | Sản phẩm / khuôn | Kế hoạch | Thực tế | Đạt % | Phế phẩm |
+## 3. Dừng máy
+| Máy | Từ | Đến | Phút | Lý do | Đã xử lý chưa |
+Tổng phút dừng: ... (phép tính). Máy dừng lâu nhất (chỉ xét dòng đủ giờ): ...
+Có dòng thiếu giờ thì ghi thêm: &quot;có thể chưa phải máy dừng lâu nhất, xem mục 7&quot;.
+## 4. Chất lượng
+## 5. An toàn
+## 6. Bàn giao cho ca sau
+## 7. Dòng cần trưởng ca xác nhận
+| Dòng gốc trong nhật ký | Vì sao chưa chắc | Cần hỏi gì |</pre></div>
+<p>Mặc định gọn trong một trang. Người dùng muốn bản gửi tin nhắn Zalo thì rút còn tối đa 10 dòng, giữ nguyên số liệu và câu "chờ xác nhận". Bản Zalo vẫn kết bằng dòng "Bản nháp do AI soạn...", dòng này không tính vào 10 dòng.</p>
+<h2>Bước 5. Lưu file</h2>
+<ul>
+<li>Đọc <code>CLAUDE.md</code> và <code>index.md</code> của thư mục (nếu có) để lưu đúng thư mục, đặt tên đúng luật đánh số.</li>
+<li>Không có luật gì thì lưu <code>bao-cao-ca-&lt;so-ca&gt;-&lt;yyyy-mm-dd&gt;.md</code> ngay trong thư mục hiện tại.</li>
+</ul>
+<h2>Luật bắt buộc</h2>
+<ol>
+<li>Không bịa số. Không tự điền giờ dừng, không ước lượng sản lượng.</li>
+<li>Không gộp lý do dừng máy khác nhau thành một nếu nhật ký không ghi vậy.</li>
+<li>Không đưa ra kết luận kỹ thuật như "hỏng gia nhiệt". Chỉ ghi lại đúng lý do người thợ đã ghi, và đề xuất kiểm tra nếu cần.</li>
+<li>Mục nào nhật ký không ghi thì viết "Nhật ký không ghi". <strong>Không bao giờ viết "không có sự cố"</strong> khi nhật ký không nói vậy, nhất là mục An toàn.</li>
+<li>Mọi bản nháp, kể cả bản Zalo, đều kết bằng dòng sau (lượt chỉ hỏi lại thì không cần):
+   <code>Bản nháp do AI soạn - chờ trưởng ca xác nhận trước khi gửi quản đốc.</code></li>
+</ol>
+<h2>Ví dụ ngắn</h2>
+<p>Đầu vào:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Ca 2 - 22/11. M3 dừng 20h15-21h05 kẹt khuôn. M7 dừng thay khuôn. M11 rò dầu, đã báo BT.
+M3 ra 2.400 sp, phế 35. M7 ra 1.100.</pre></div>
+<p>Skill hỏi lại: máy 7 dừng thay khuôn từ mấy giờ tới mấy giờ, "BT" có phải là bộ phận bảo trì không, máy 11 có phải dừng không, kế hoạch sản lượng ca 2 là bao nhiêu.
+Báo cáo ra: máy 3 dừng 50 phút (20h15 tới 21h05). Dòng máy 7 nằm trong mục 7, chưa được cộng vào tổng phút dừng.</p></div></details>
+<details class="doc"><summary>dao-tao-cong-nhan-moi<small>SKILL.md</small></summary><div class="md"><hr />
+<p>name: dao-tao-cong-nhan-moi
+description: Biến một SOP hoặc WI có sẵn thành gói đào tạo cho công nhân mới - tóm tắt một trang dễ hiểu, lịch kèm cặp theo ngày, 10 câu kiểm tra có đáp án và checklist để người kèm cặp ký. Dùng khi người dùng nói "đào tạo công nhân mới", "soạn tài liệu đào tạo", "làm bài kiểm tra cho công nhân", "lịch kèm cặp", "người mới vào ca", hoặc đưa một SOP/WI và muốn dạy lại cho người mới.</p>
+<hr />
+<h1>Đào tạo công nhân mới</h1>
+<p>Skill này chỉ dạy lại những gì <strong>đã có trong SOP hoặc WI</strong>. Nó không tự nghĩ ra quy trình.</p>
+<h2>Bước 1. Kiểm tra đầu vào</h2>
+<p>Cần có:</p>
+<ul>
+<li><strong>Một SOP hoặc WI</strong> (đường dẫn file, hoặc dán nội dung). Nếu người dùng chỉ có lời kể hay ghi chú thô thì dừng, đề nghị chạy skill <code>soan-sop-wi</code> trước.</li>
+<li>Vị trí công việc của người mới, ví dụ "đứng máy ép ca 2".</li>
+<li>Người mới đã từng làm nhà máy chưa.</li>
+<li>Số ngày kèm cặp. Người dùng không nói thì đề xuất 5 ngày và hỏi xác nhận.</li>
+<li>Vai trò người kèm cặp, ví dụ "tổ trưởng" hoặc "thợ đứng máy lâu năm".</li>
+</ul>
+<p>Thiếu mục nào thì hỏi, mỗi lượt tối đa 5 câu, <strong>mỗi câu một ý</strong>, chờ trả lời rồi mới làm tiếp.</p>
+<h2>Bước 2. Kiểm tra bảo mật</h2>
+<p>Người mới chỉ ghi bằng mã nhân viên hoặc "Người mới 1", "Người mới 2". Họ tên điền tay vào Phần D khi in ra.
+Đầu vào có họ tên, CCCD, số điện thoại, địa chỉ, lương thì nhắc đây là mức "Không đưa", <strong>không chép lại</strong> các thông tin đó vào câu trả lời hay tài liệu.</p>
+<h2>Bước 3. Soạn gói đào tạo gồm 4 phần</h2>
+<p>Người dùng chỉ xin một phần (ví dụ chỉ bài kiểm tra) thì làm phần đó, rồi hỏi có cần đủ 4 phần không.</p>
+<p><strong>Phần A. Tóm tắt một trang, đọc trong 5 phút</strong></p>
+<ul>
+<li>Việc này để làm gì, làm sai thì hậu quả là gì</li>
+<li>Các bước chính, tối đa 7 dòng</li>
+<li>3 điều tuyệt đối cấm (lấy từ phần an toàn của SOP)</li>
+<li>Gặp bất thường thì báo ai</li>
+</ul>
+<p><strong>Phần B. Lịch kèm cặp theo ngày</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Nội dung</th>
+<th>Người mới làm gì</th>
+<th>Người kèm kiểm gì</th>
+<th>Qua ngày khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Đi từ xem, tới làm có người kèm, tới tự làm có người kiểm. An toàn luôn ở ngày 1.</p>
+<p><strong>Phần C. 10 câu kiểm tra</strong></p>
+<ul>
+<li>7 câu trắc nghiệm, mỗi câu 3-4 lựa chọn.</li>
+<li>3 câu tình huống lấy từ mục "Xử lý khi gặp bất thường" hoặc mục an toàn của SOP. Ví dụ dạng câu: "Đang chạy thì thấy <bất thường có trong SOP>, bạn làm gì?". SOP không có mục bất thường thì bỏ câu tình huống, ghi vào "SOP cần bổ sung".</li>
+<li>Mỗi câu có đáp án và <strong>ghi rõ lấy từ mục nào của SOP</strong>. Câu nào không dẫn được về SOP thì bỏ.</li>
+</ul>
+<p><strong>Phần D. Checklist kỹ năng để ký</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kỹ năng</th>
+<th>Đạt / Chưa</th>
+<th>Ngày</th>
+<th>Người kèm ký</th>
+<th>Trưởng ca ký</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi dòng là một bước quan trọng trong SOP.</p>
+<h2>Bước 4. Lưu file</h2>
+<ul>
+<li>Đọc <code>CLAUDE.md</code> và <code>index.md</code> của thư mục (nếu có) để lưu đúng thư mục, đặt tên đúng luật đánh số.</li>
+<li>Không có luật gì thì lưu <code>dao-tao-&lt;ten-cong-viec&gt;.md</code> ngay trong thư mục hiện tại.</li>
+<li>Người dùng muốn in phát cho công nhân thì xuất thêm Word.</li>
+</ul>
+<h2>Luật bắt buộc</h2>
+<ol>
+<li>Chỉ dạy những gì có trong SOP hoặc WI. SOP thiếu chỗ nào thì ghi vào cuối file mục "SOP cần bổ sung", không tự lấp.</li>
+<li>Lời lẽ đơn giản: câu ngắn, không quá 20 chữ một câu, thuật ngữ khó thì giải thích trong ngoặc.</li>
+<li>Không bao giờ kết luận người mới "đủ năng lực". Việc đó do người kèm cặp và trưởng ca quyết.</li>
+<li>Mọi bản nháp, kể cả bản Word để in, đều kết bằng dòng sau (lượt chỉ hỏi lại thì không cần):
+   <code>Bản nháp do AI soạn - chờ trưởng ca và người kèm cặp duyệt trước khi dùng.</code></li>
+</ol>
+<h2>Ví dụ ngắn</h2>
+<p>Đầu vào: "Làm tài liệu đào tạo từ file wi-thay-khuon-may-7.md cho 2 bạn mới vào ca 2." (tài liệu sẽ ghi "Người mới 1", "Người mới 2")</p>
+<p>Skill hỏi lại: hai bạn đã từng làm nhà máy chưa, kèm cặp mấy ngày (đề xuất 5 ngày), ai là người kèm.
+Trả lời xong mới ra gói 4 phần A, B, C, D như trên.</p></div></details>
+<details class="doc"><summary>soan-8d-pareto<small>SKILL.md</small></summary><div class="md"><hr />
+<p>name: soan-8d-pareto
+description: Từ sổ lỗi, mô tả sự cố hoặc khiếu nại khách, và ảnh lỗi (nếu có), lập bảng Pareto tính đúng từ số liệu và soạn bản nháp báo cáo 8D (D1-D8), trong đó nguyên nhân gốc chỉ ghi là giả thuyết chờ QC xác nhận. Dùng khi người dùng nói "làm 8D", "soạn 8D", "báo cáo khiếu nại khách", "Pareto lỗi", "lỗi nào nhiều nhất", "phân tích lỗi", "NCR", "CAPA", hoặc đưa sổ lỗi, ảnh sản phẩm lỗi.</p>
+<hr />
+<h1>Pareto lỗi và 8D nháp</h1>
+<p>Pareto trả lời câu hỏi: <strong>lỗi nào chiếm phần lớn</strong>, nên xử lý trước. 8D (8 bước giải quyết vấn đề) là báo cáo chuẩn gửi khách khi có sự cố chất lượng. Skill ra bản nháp, <strong>QC và QA mới là người kết luận</strong>.</p>
+<h2>Bước 1. Kiểm tra đầu vào</h2>
+<p>Cho Pareto, cần có:</p>
+<ul>
+<li>Sổ lỗi: dán chữ hoặc file Excel/CSV, có ít nhất cột loại lỗi và số lượng.</li>
+<li>Khoảng thời gian, sản phẩm hoặc mã khuôn.</li>
+</ul>
+<p>Cho 8D, cần thêm:</p>
+<ul>
+<li>Sự cố cụ thể: phát hiện ở đâu (nội bộ hay khách), ngày nào, bao nhiêu sản phẩm lỗi, lô nào.</li>
+<li>Đã làm gì để khoanh vùng chưa.</li>
+</ul>
+<p>Thiếu mục nào thì hỏi, mỗi lượt tối đa 5 câu, mỗi câu một ý. Người dùng chỉ cần Pareto thì không hỏi phần 8D.</p>
+<h2>Bước 2. Kiểm tra bảo mật</h2>
+<ul>
+<li>Tên khách hàng, bản vẽ và thông số riêng của khách là mức "Che trước khi đưa". <strong>Tự thay tên khách bằng "Khách A" trong mọi đầu ra</strong>, không chép lại tên thật, và nhắc người dùng lần sau che trước khi đưa.</li>
+<li>Giá bán, giá trị bồi thường là mức "Không đưa". Nhắc người dùng, không chép lại con số.</li>
+</ul>
+<h2>Bước 3. Lập bảng Pareto</h2>
+<ol>
+<li>Gom tên lỗi giống nhau, ví dụ "bavia" và "ba via". <strong>Trước khi gom hai tên khác nhau, hỏi người dùng.</strong> Ghi lại các cặp đã gom.</li>
+<li>Sắp xếp số lượng giảm dần. % = số lượng / tổng x 100, làm tròn 1 chữ số thập phân. <strong>% cộng dồn tính từ số lượng cộng dồn chia tổng</strong>, không cộng các % đã làm tròn (để dòng cuối luôn ra đúng 100%).</li>
+<li>Đánh dấu từ hạng 1 tới lỗi đầu tiên làm % cộng dồn đạt hoặc vượt 80%. Đó là nhóm nên xử lý trước.</li>
+<li>Kiểm tổng: tổng trong bảng phải bằng tổng trong sổ lỗi. Lệch thì báo, không tự chỉnh cho khớp.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Hạng</th>
+<th>Loại lỗi</th>
+<th>Số lượng</th>
+<th>%</th>
+<th>% cộng dồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Người dùng muốn biểu đồ thì tạo file HTML hoặc Excel có biểu đồ cột kèm đường cộng dồn.</p>
+<h2>Bước 4. Đọc ảnh lỗi (nếu có)</h2>
+<ul>
+<li>Ghi nhận định dạng "<strong>nghi</strong> <tên lỗi>", kèm mức chắc chắn cao, vừa hoặc thấp, và nhìn thấy gì trong ảnh mà nghĩ vậy.</li>
+<li>Ảnh mờ, thiếu sáng, chụp xa thì nói thẳng là không kết luận được, đề nghị chụp lại.</li>
+<li>Ảnh chỉ giúp QC xem nhanh hơn. Nó không thay việc QC kiểm tra sản phẩm thật.</li>
+</ul>
+<h2>Bước 5. Soạn 8D nháp</h2>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre># 8D nháp - &lt;sự cố&gt; - &lt;ngày&gt;
+D1. Đội xử lý: ghi vai trò (QC, sản xuất, bảo trì, kỹ thuật khuôn). Tên để trống nếu chưa có.
+D2. Mô tả vấn đề: cái gì, ở đâu, khi nào, bao nhiêu, phát hiện thế nào. Chỉ dùng số đã có.
+D3. Khoanh vùng tạm thời: đề xuất cách cách ly hàng nghi lỗi. Ghi &quot;chờ QC quyết&quot;.
+D4. Nguyên nhân gốc - GIẢ THUYẾT, CHƯA XÁC NHẬN:
+    | Giả thuyết | Nhóm (Người / Máy / Vật liệu / Phương pháp) | Bằng chứng đang có | Cần kiểm chứng gì | Mức chắc chắn |
+    Chỉ dùng Pareto làm bằng chứng khi đã xác nhận lô khách báo nằm trong đúng thời gian và đúng khuôn của sổ lỗi.
+D5. Hành động khắc phục đề xuất, gắn với từng giả thuyết ở D4.
+D6. Thực hiện và xác nhận hiệu quả: để trống, chỉ ghi chỉ tiêu cần đo.
+D7. Phòng ngừa tái diễn: tài liệu cần cập nhật (SOP, WI, kế hoạch kiểm soát).
+D8. Ghi nhận đội: để trống.</pre></div>
+<p>Người dùng muốn trình giao ban thì tóm thêm thành 3 slide: hiện trạng và Pareto, giả thuyết nguyên nhân, việc cần làm tuần này.</p>
+<h2>Bước 6. Lưu file</h2>
+<ul>
+<li>Đọc <code>CLAUDE.md</code> và <code>index.md</code> của thư mục (nếu có) để lưu đúng thư mục, đặt tên đúng luật đánh số.</li>
+<li>Không có luật gì thì lưu <code>8d-&lt;ten-su-co&gt;-&lt;yyyy-mm-dd&gt;.md</code> ngay trong thư mục hiện tại.</li>
+</ul>
+<h2>Luật bắt buộc</h2>
+<ol>
+<li>Không bịa số. Mọi con số trong Pareto và 8D phải truy được về sổ lỗi hoặc lời người dùng.</li>
+<li>D4 luôn là giả thuyết. <strong>Không bao giờ ghi "nguyên nhân đã xác định"</strong> khi chưa có kết quả kiểm chứng.</li>
+<li>Không kết luận lô hàng đạt hay không đạt, không quyết định xuất hàng hay hủy hàng. Đó là việc của người phụ trách.</li>
+<li>Nếu D7 cần sửa SOP hoặc WI, gợi ý dùng skill <code>soan-sop-wi</code>.</li>
+<li>Mọi bản nháp, kể cả bảng Pareto riêng, bản Word và 3 slide giao ban, đều kết bằng dòng sau (lượt chỉ hỏi lại thì không cần):
+   <code>Bản nháp do AI soạn - chờ QC/QA kiểm chứng D4, duyệt và ký trước khi gửi khách.</code></li>
+</ol>
+<h2>Ví dụ ngắn</h2>
+<p>Đầu vào: "Sổ lỗi 2 tuần khuôn hộp 500ml: bavia 120, ba via 30, đốm đen 45, thiếu liệu 20, trầy 15. Khách A báo 300 hộp bavia lô 1120."</p>
+<p>Skill hỏi lại: gom "bavia" và "ba via" làm một được không, lô 1120 sản xuất ngày nào, trên máy nào, đã cách ly hàng tồn kho chưa.
+Pareto ra: bavia 150 (65,2%), đốm đen 45 (19,6%, cộng dồn 84,8%), thiếu liệu 20, trầy 15. Tổng 230, khớp sổ lỗi.</p></div></details>
+<details class="doc"><summary>soan-sop-wi<small>SKILL.md</small></summary><div class="md"><hr />
+<p>name: soan-sop-wi
+description: Soạn SOP (quy trình chuẩn) hoặc WI (hướng dẫn công việc) cho nhà máy từ ghi chú thô, lời kể của thợ hoặc ảnh chụp tờ hướng dẫn cũ, theo một khuôn thống nhất, kèm danh sách chỗ mâu thuẫn và chỗ còn thiếu. Dùng khi người dùng nói "soạn SOP", "viết WI", "viết hướng dẫn công việc", "chuẩn hóa quy trình", "chuyển ghi chú này thành SOP", hoặc đưa ảnh tờ hướng dẫn cũ cần viết lại.</p>
+<hr />
+<h1>Soạn SOP / WI</h1>
+<p>Hai loại tài liệu, đừng lẫn:</p>
+<ul>
+<li><strong>SOP</strong> (quy trình chuẩn): cấp bộ phận. Ai làm gì, theo thứ tự nào, giao cho ai.</li>
+<li><strong>WI</strong> (hướng dẫn công việc): một thao tác tại một máy hoặc một vị trí. Từng động tác, từng thông số.</li>
+</ul>
+<p>Người dùng không nói rõ loại nào thì hỏi.</p>
+<h2>Bước 1. Kiểm tra bảo mật</h2>
+<p>Đọc hết ghi chú, file hoặc ảnh. Nếu có một trong các thứ sau thì dừng lại, nhắc người dùng trước khi làm gì khác:</p>
+<ul>
+<li>Mức "Không đưa": công thức phối trộn, công thức pha màu, giá mua, giá bán, lương, thông tin cá nhân công nhân (họ tên, số điện thoại, CCCD).</li>
+<li>Mức "Che trước khi đưa": bản vẽ, thông số riêng của khách hàng, tên khách hàng.</li>
+</ul>
+<p><strong>Không chép lại giá trị nhạy cảm</strong> vào câu trả lời hay tài liệu, chỉ nêu tên loại dữ liệu ("đầu vào có công thức pha màu và giá mua").
+Trong tài liệu, tự thay bằng chỗ trống có ghi chú, ví dụ <code>[theo phiếu pha màu đã duyệt]</code>, "Khách A", <code>[thông số theo bản vẽ khách]</code>.</p>
+<h2>Bước 2. Kiểm tra đầu vào</h2>
+<p>Đối chiếu với danh sách bắt buộc:</p>
+<ul>
+<li>Loại tài liệu: SOP hay WI</li>
+<li>Tên công việc, áp dụng cho máy, khu vực hoặc bộ phận nào</li>
+<li>Người thực hiện, người kiểm tra</li>
+<li>Các bước theo đúng thứ tự</li>
+<li>Thông số kỹ thuật: nhiệt độ, áp suất, thời gian, lực siết... (nếu công việc có)</li>
+<li>Đồ bảo hộ và cảnh báo an toàn</li>
+<li>Tiêu chí đạt: làm xong thế nào là đúng</li>
+</ul>
+<p>Thiếu mục nào thì hỏi, mỗi lượt tối đa 5 câu, <strong>mỗi câu một ý</strong>, chờ trả lời rồi mới làm tiếp. Lời nhắc bảo mật ở Bước 1 không tính vào 5 câu.
+Thiếu nhiều hơn 5 mục thì ưu tiên hỏi theo thứ tự: loại tài liệu, thông số, an toàn, người làm, tiêu chí đạt.
+Người dùng bảo "cứ làm đi" thì soạn luôn, chỗ thiếu ghi <code>[CẦN BỔ SUNG]</code>.</p>
+<p><strong>Không tự điền thông số. Không lấy số "thường dùng" trên mạng thay cho số của nhà máy.</strong>
+Số đi kèm chữ "khoảng", "tầm", "chừng" là số chưa chắc: ghi nguyên văn kèm <code>[CẦN XÁC NHẬN]</code>, ví dụ "sấy khoảng 2 tiếng [CẦN XÁC NHẬN]".</p>
+<h2>Bước 3. Soạn theo khuôn</h2>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre># &lt;WI hoặc SOP&gt;-&lt;số&gt;: &lt;Tên công việc&gt;
+
+| Mã tài liệu | [CẦN BỔ SUNG] | Phiên bản | 01 (bản nháp) |
+| Áp dụng cho | &lt;máy / khu vực / bộ phận&gt; | Ngày soạn | &lt;ngày hôm nay&gt; |
+| Người soạn | &lt;tên người dùng nếu biết&gt; | Người duyệt | [chờ duyệt] |
+
+## 1. Mục đích
+## 2. Phạm vi áp dụng
+## 3. Trách nhiệm
+## 4. Dụng cụ, vật tư, đồ bảo hộ
+## 5. Các bước thực hiện
+| Bước | Việc làm | Thông số / tiêu chuẩn | Người làm | Lưu ý an toàn |
+## 6. Điểm kiểm tra và tiêu chí đạt
+## 7. Xử lý khi gặp bất thường
+## 8. Hồ sơ, biểu mẫu liên quan
+## Chỗ mâu thuẫn và chỗ còn thiếu</pre></div>
+<p>Cách viết các bước:</p>
+<ul>
+<li>Mỗi bước một hành động, câu ngắn, bắt đầu bằng động từ: "Tắt máy", "Kiểm tra nhiệt độ khuôn".</li>
+<li>Lời lẽ để công nhân mới đọc là hiểu. Thuật ngữ nào khó thì giải thích ngay trong ngoặc.</li>
+<li>Thông số nào không có trong đầu vào thì ghi <code>[CẦN BỔ SUNG]</code>, không bỏ trống im lặng.</li>
+</ul>
+<h2>Bước 4. Lập danh sách mâu thuẫn và chỗ còn thiếu</h2>
+<p>Ghi ở cuối tài liệu, dạng bảng:</p>
+<table>
+<thead>
+<tr>
+<th>Chỗ</th>
+<th>Vấn đề</th>
+<th>Cần ai xác nhận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ: hai chỗ trong ghi chú ghi hai nhiệt độ khác nhau, bước thiếu người làm, ảnh mờ không đọc được số.</p>
+<h2>Bước 5. Lưu file</h2>
+<ul>
+<li>Đọc <code>CLAUDE.md</code> và <code>index.md</code> của thư mục (nếu có) để lưu đúng thư mục, đặt tên đúng luật đánh số.</li>
+<li>Không có luật gì thì lưu <code>sop-&lt;ten-cong-viec&gt;.md</code> hoặc <code>wi-&lt;ten-cong-viec&gt;.md</code> ngay trong thư mục hiện tại.</li>
+<li>Mặc định là file <code>.md</code>. Người dùng muốn Word thì xuất thêm <code>.docx</code>.</li>
+</ul>
+<h2>Luật bắt buộc</h2>
+<ol>
+<li>Chỉ dùng thông tin người dùng đưa. Không chế bước, không chế thông số.</li>
+<li>Không tự sửa thông số an toàn theo ý mình, kể cả khi thấy lạ. Thấy lạ thì đưa vào danh sách mâu thuẫn.</li>
+<li>Mọi bản nháp, kể cả bản Word, đều kết bằng dòng sau (lượt chỉ hỏi lại thì không cần):
+   <code>Bản nháp do AI soạn - chờ trưởng bộ phận và QA kiểm tra, duyệt, ký ban hành.</code></li>
+</ol>
+<h2>Ví dụ ngắn</h2>
+<p>Đầu vào: "thay khuôn máy 7: tắt máy, chờ nguội, tháo bulong, cẩu khuôn ra, lắp khuôn mới, chạy thử 5 shot đưa QC xem"</p>
+<p>Skill hỏi lại trước khi soạn:</p>
+<ol>
+<li>Đây là WI cho riêng máy 7, hay SOP thay khuôn cho cả xưởng?</li>
+<li>Khuôn nguội tới bao nhiêu độ thì được tháo?</li>
+<li>Ai được phép vận hành cẩu?</li>
+<li>Cần đồ bảo hộ gì?</li>
+<li>QC chấp nhận 5 shot thử theo tiêu chí nào?</li>
+</ol>
+<p>Trả lời xong mới ra WI theo khuôn ở Bước 3, cuối có danh sách chỗ còn thiếu.</p></div></details>
+</div></main>
+<footer><div class="wrap">Ứng dụng AI cho khối Sản xuất · Đơn vị tổ chức: CES Global · Giảng viên: Lưu Tuấn Anh. Dữ liệu thực hành là dữ liệu giả lập của nhà máy mẫu Minh An.</div></footer>
+<script>
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.pr').querySelector('pre').innerText.trim();const l=b.textContent;b.textContent=(await copyText(t))?'Đã chép':'Bôi đen để chép';b.classList.add('done');setTimeout(()=>{b.textContent=l;b.classList.remove('done')},1600)}));
+</script></body></html>

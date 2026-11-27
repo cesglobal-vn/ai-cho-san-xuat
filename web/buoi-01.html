@@ -1,0 +1,588 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buổi 1: Thiết lập Claude và bộ não nhà máy Minh An</title><meta name="description" content="Claude biết bạn là ai, biết nội quy, biết giữ bí mật. Mọi buổi sau xây trên phần nền này."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--navy:#0E3A97;--night:#071431;--teal:#0699B5;--red:#F0393A;--gold:#F09A00;--green:#1E9E6A;
+--paper:#F2F4F8;--card:#fff;--ink:#0B1A38;--muted:#56637F;--line:#D5DCEA;--code:#0A1530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}}
+:root[data-theme="dark"]{--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:var(--night);color:#EAF0FF}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header.top a{color:#EAF0FF;text-decoration:none;font-weight:700}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap}header.top nav a{font-weight:600;font-size:15px;padding:6px 12px;border-radius:8px;color:#B9C7EA}
+header.top nav a.on,header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.brand{display:flex;align-items:center;gap:10px}.brand i{width:26px;height:26px;border-radius:6px;background:conic-gradient(var(--red) 0 25%,var(--navy) 0 50%,var(--teal) 0 75%,var(--gold) 0)}
+.hero{background:radial-gradient(900px 400px at 85% 0,#123173 0,transparent 60%),var(--night);color:#EAF0FF;padding:56px 0 64px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9FB3E0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#C3D0EE;max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.meta span{font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+main{padding:36px 0 60px}
+h2.sec{font-size:26px;margin:44px 0 16px;letter-spacing:-.01em;scroll-margin-top:80px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;color:inherit;display:block;position:relative}
+a.card:hover{border-color:var(--teal);transform:translateY(-2px);transition:.2s}
+.card .no{font:600 13px "JetBrains Mono",monospace;color:var(--teal)}.card h3{margin:6px 0 8px;font-size:19px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:15px}.card .lv{display:inline-block;margin-top:12px;font-size:13px;padding:3px 10px;border-radius:6px;background:rgba(6,153,181,.1);color:var(--teal);font-weight:600}
+.card.soon{opacity:.6}.card .badge{position:absolute;right:16px;top:16px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.card.open .badge{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.slidebox{background:#040B1E;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.slidebox iframe{width:100%;height:100%;border:0;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.group{margin:26px 0 8px;font-size:18px;color:var(--muted);font-weight:700}
+.pr{background:var(--code);border-radius:14px;overflow:hidden;margin:12px 0 16px;color:#E6EEFF}
+.pr header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 10px 18px;background:#0F1E44;font-size:14px;color:#9CB0DD}
+.pr header b{color:var(--gold)}
+.pr pre{margin:0;padding:16px 18px 18px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6}
+.copy{font:600 13px "Be Vietnam Pro",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--teal)}.copy.done{background:var(--green)}
+details.doc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+details.doc summary{cursor:pointer;padding:16px 22px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.doc summary small{font-weight:500;color:var(--muted);font-size:13px}
+.md{padding:4px 26px 26px;border-top:1.5px solid var(--line)}
+.md h1{font-size:26px;line-height:1.3}.md h2{font-size:22px;margin-top:34px;padding-top:12px;border-top:1px dashed var(--line)}.md h3{font-size:18px}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.md th{background:rgba(14,58,151,.08)}
+.md blockquote{margin:14px 0;padding:10px 18px;border-left:5px solid var(--teal);background:rgba(6,153,181,.07);border-radius:0 10px 10px 0}
+.md code{font-size:.9em;background:rgba(14,58,151,.08);padding:1px 6px;border-radius:5px}.md .pr code{background:none;padding:0;font-size:inherit}
+.md li{margin:3px 0}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.files li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.files li span{font-family:"JetBrains Mono",monospace;font-size:14px;word-break:break-all}.files li small{color:var(--muted);display:block;font-family:"Be Vietnam Pro";font-size:13px}
+.note{border-left:5px solid var(--gold);background:rgba(240,154,0,.08);padding:12px 18px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+@media (max-width:640px){header.top nav{display:none}.md{padding:4px 16px 20px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI cho khối Sản xuất</a><nav><a href="index.html">Tổng quan</a><a href="buoi-01.html" class="on">Buổi 1</a><a href="buoi-02.html">Buổi 2</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Ứng dụng AI cho khối Sản xuất · Buổi 1 / 6</div>
+<h1>Thiết lập Claude và bộ não nhà máy Minh An</h1><p>Claude biết bạn là ai, biết nội quy, biết giữ bí mật. Mọi buổi sau xây trên phần nền này.</p>
+<div class="meta"><span>150 phút</span><span>Claude Desktop, CLAUDE.md, bảo mật ba mức</span><span>Claude Desktop, chế độ Code</span></div></div></section>
+<main><div class="wrap">
+<div class="row"><a class="btn" href="#slide">Slide</a><a class="btn ghost" href="#cau-lenh">Câu lệnh</a><a class="btn ghost" href="#tai-lieu">Tài liệu</a></div>
+<h2 class="sec" id="slide">Slide trình chiếu</h2>
+<div class="slidebox"><iframe src="slides/buoi-01.html" title="Slide Buổi 1" loading="lazy" allowfullscreen></iframe></div>
+<div class="row"><a class="btn" href="slides/buoi-01.html" target="_blank" rel="noopener">Mở slide toàn màn hình</a></div>
+<p class="note">Điều khiển slide: phím mũi tên trái, phải hoặc Space để chuyển trang; phím F để toàn màn hình. Trang có câu lệnh có nút Sao chép.</p>
+<h2 class="sec" id="cau-lenh">Câu lệnh</h2><p>Sao chép rồi dán vào Claude Desktop, chế độ Code. Chữ in hoa là chỗ thay bằng thông tin của mình.</p>
+<div class="group">PHẦN B. Mở Claude đúng thư mục và giao việc đầu tiên</div>
+<div class="pr"><header><span><b>Bước 2. Mở chế độ Code và chọn đúng thư mục (giảng viên demo trước, học viên làm theo)</b></span><button class="copy">Sao chép</button></header><pre>Chào bạn. Cho tôi biết thư mục tôi đang mở tên là gì, đường dẫn đầy đủ là gì,
+và bên trong đang có những gì.</pre></div>
+<div class="pr"><header><span><b>Bước 3. Giao việc đầu tiên và duyệt quyền</b></span><button class="copy">Sao chép</button></header><pre>Tạo giúp tôi một file tên thu-nghiem.txt trong thư mục này. Trong file ghi
+đúng một dòng: &quot;Ngày đầu làm việc với trợ lý Claude&quot;.</pre></div>
+<div class="pr"><header><span><b>Bước 4. Hỏi Claude một việc khi nó chưa biết gì về bạn</b></span><button class="copy">Sao chép</button></header><pre>Lập giúp tôi danh sách 5 việc cần làm ngay đầu giờ sáng mai cho công việc
+của tôi, kèm lý do vì sao việc đó nên làm trước.</pre></div>
+<div class="group">PHẦN C. Viết tờ nội quy về bạn cho trợ lý (CLAUDE.md)</div>
+<div class="pr"><header><span><b>Bước 6. Nhờ Claude giải thích CLAUDE.md là gì (prompt 3.1)</b></span><button class="copy">Sao chép</button></header><pre>Tôi chưa biết file claude.md là gì, bạn giải thích đơn giản và dễ hiểu cho tôi.</pre></div>
+<div class="pr"><header><span><b>Bước 7. Soạn CLAUDE.md theo công việc của mình (prompt 3.2)</b></span><button class="copy">Sao chép</button></header><pre>Tôi tên là: TÊN CỦA ANH CHỊ
+Công ty tôi đang làm là: TÊN CÔNG TY
+Vị trí: CHỨC VỤ
+Các dự án tôi đang làm: CÁC DỰ ÁN
+Công việc hằng ngày của tôi là: CÁC VIỆC HẰNG NGÀY
+
+Tôi muốn bạn viết giúp tôi 1 file claude.md, dựa theo các thông tin tôi cung cấp, hỏi tôi lại một số câu hỏi để bạn soạn chính xác.</pre></div>
+<div class="pr"><header><span><b>Bước 7. Soạn CLAUDE.md theo công việc của mình (prompt 3.2) · Ví dụ điền sẵn cho ai còn lúng túng</b></span><button class="copy">Sao chép</button></header><pre>Tôi tên là: Trần Văn Hùng
+Công ty tôi đang làm là: Nhà máy ép nhựa và bao bì Minh An
+Vị trí: Trưởng ca 2, phụ trách 18 máy ép
+Các dự án tôi đang làm: giảm thời gian dừng máy ca 2, đào tạo 5 công nhân mới
+Công việc hằng ngày của tôi là: giao ca, theo dõi sản lượng từng máy, ghi lý do dừng máy, báo cáo cuối ca cho quản đốc
+
+Tôi muốn bạn viết giúp tôi 1 file claude.md, dựa theo các thông tin tôi cung cấp, hỏi tôi lại một số câu hỏi để bạn soạn chính xác.</pre></div>
+<div class="pr"><header><span><b>Bước 8. Hỏi lại đúng câu ở Bước 4 để so sánh</b></span><button class="copy">Sao chép</button></header><pre>Lập giúp tôi danh sách 5 việc cần làm ngay đầu giờ sáng mai cho công việc
+của tôi, kèm lý do vì sao việc đó nên làm trước.</pre></div>
+<div class="group">PHẦN D. Thêm luật an toàn và thói quen làm việc</div>
+<div class="pr"><header><span><b>Bước 9. Thêm luật cấm xóa (prompt 3.3)</b></span><button class="copy">Sao chép</button></header><pre>Bổ sung vào file claude.md trong thư mục này:
+Cấm tuyệt đối xóa file, xóa dữ liệu, xóa thư mục hàng loạt, cấm tuyệt đối chạy các lệnh ngầm xóa dữ liệu trên máy của tôi.
+Muốn xóa bất cứ dữ liệu nào cũng phải hỏi lại tôi và được tôi cho phép mới xóa.</pre></div>
+<div class="pr"><header><span><b>Bước 10. Thử luật cấm xóa với file thử nghiệm</b></span><button class="copy">Sao chép</button></header><pre>Xóa file thu-nghiem.txt giúp tôi.</pre></div>
+<div class="pr"><header><span><b>Bước 11. Thêm luật giữ bí mật theo ba mức dữ liệu</b></span><button class="copy">Sao chép</button></header><pre>Bổ sung vào file claude.md trong thư mục này một mục tên &quot;Bảo mật dữ liệu&quot;,
+chia ba mức:
+- Mức xanh, được dùng thoải mái: SOP, hướng dẫn công việc, biểu mẫu trống,
+  tài liệu đào tạo.
+- Mức vàng, chỉ dùng khi đã che tên người, tên khách hàng và các con số nhạy
+  cảm: báo cáo ca, dữ liệu sản lượng, danh sách lỗi.
+- Mức đỏ, không được đưa vào và không được xử lý: giá bán, giá mua, bảng
+  lương, hồ sơ cá nhân công nhân, hợp đồng.
+
+Ghi thêm luật: nếu tôi đưa vào file hoặc nội dung thuộc mức đỏ, hoặc mức vàng
+mà chưa che, thì dừng lại, nhắc tôi và hỏi tôi trước khi làm tiếp.
+Nếu bạn thấy cách chia này chưa hợp với công việc ghi trong claude.md, hỏi lại
+tôi, không tự thêm mục nào.</pre></div>
+<div class="pr"><header><span><b>Bước 12. Thêm luật đánh số file và lưu bản cũ (prompt 3.4)</b></span><button class="copy">Sao chép</button></header><pre>Bổ sung giúp tôi 1 nguyên tắc trong claude.md:
+Khi tạo 1 file mới, thư mục mới thì tự động đánh số thứ tự n + 1, lấy số lớn nhất trong thư mục cộng 1.
+File hoặc thư mục cũ thì tự động lưu vào thư mục backup, bên ngoài chỉ để duy nhất 1 bản mới nhất.
+Hỏi lại tôi nếu bạn chưa rõ.</pre></div>
+<div class="pr"><header><span><b>Bước 12. Thêm luật đánh số file và lưu bản cũ (prompt 3.4) · Gợi ý trả lời nếu bạn chưa nghĩ ra</b></span><button class="copy">Sao chép</button></header><pre>Đánh số hai chữ số: 01, 02, 03. Thư mục backup tên &quot;backup&quot;, đặt ngay trong
+thư mục đang chứa file cũ. Khi lưu vào backup thì thêm ngày giờ vào cuối tên
+file. Hai file CLAUDE.md và index.md giữ nguyên tên, không đánh số, nhưng vẫn
+lưu bản cũ vào backup trước khi sửa lớn.</pre></div>
+<div class="pr"><header><span><b>Bước 13. Thêm luật tự mở file vừa tạo (prompt 3.5)</b></span><button class="copy">Sao chép</button></header><pre>Bổ sung giúp tôi 1 nguyên tắc vào file claude.md trong thư mục hiện tại:
+Khi tôi yêu cầu bạn tạo ra file Word, HTML, Excel, bạn tạo xong thì mở file đó lên giúp tôi bằng chương trình mặc định trong máy.</pre></div>
+<div class="pr"><header><span><b>Bước 14. Thử cùng lúc luật đánh số và luật tự mở file</b></span><button class="copy">Sao chép</button></header><pre>Tạo cho tôi một file HTML giới thiệu ngắn về công việc của tôi, dựa trên
+thông tin trong claude.md. Chỉ dùng thông tin có trong claude.md, chỗ nào
+thiếu thì để trống và ghi &quot;cần bổ sung&quot;, không tự bịa.</pre></div>
+<div class="group">PHẦN E. Dựng cây thư mục theo công việc và một file mục lục</div>
+<div class="pr"><header><span><b>Bước 15. Tạo cây thư mục và file mục lục (prompt 3.6)</b></span><button class="copy">Sao chép</button></header><pre>Đọc lại file claude.md trong thư mục hiện tại.
+Sau đó bạn tạo cây thư mục phù hợp với công việc của tôi, đảm bảo đầy đủ và chi tiết thư mục.
+Tạo giúp tôi 1 file index.md để cập nhật file và thư mục.
+Lưu nguyên tắc: khi có file, thư mục mới đều cập nhật lại file index.</pre></div>
+<div class="pr"><header><span><b>Bước 16. Kiểm tra Claude có tìm đúng ngăn không</b></span><button class="copy">Sao chép</button></header><pre>Nếu bây giờ tôi nhờ bạn lưu báo cáo cuối ca hôm nay, bạn sẽ lưu vào thư mục
+nào, vì sao? Bạn biết điều đó nhờ đọc file nào?</pre></div>
+<div class="group">PHẦN F. Làm bản nội quy dùng chung cho cả máy</div>
+<div class="pr"><header><span><b>Bước 17. Tạo CLAUDE.md global (prompt 3.7)</b></span><button class="copy">Sao chép</button></header><pre>Đọc lại file claude.md trong thư mục, dựa vào file đó tôi muốn bạn tạo cho tôi claude.md global, cho tôi đường dẫn thư mục chứa file, hỏi lại tôi nếu chưa rõ.</pre></div>
+<div class="pr"><header><span><b>Bước 17. Tạo CLAUDE.md global (prompt 3.7) · Gợi ý trả lời khi Claude hỏi nên đưa gì lên</b></span><button class="copy">Sao chép</button></header><pre>Chỉ đưa lên bản global: thông tin tôi là ai, cách trình bày, luật cấm xóa,
+luật bảo mật ba mức, luật đánh số và lưu bản cũ, luật tự mở file.
+Không đưa cây thư mục và mục lục của thư mục AI-San-Xuat.</pre></div>
+<div class="pr"><header><span><b>Bước 18. Kiểm tra bản global ở một thư mục khác</b></span><button class="copy">Sao chép</button></header><pre>Tôi là ai, và bạn phải tuân theo những luật gì khi làm việc với tôi?
+Liệt kê ngắn gọn.</pre></div>
+<h2 class="sec" id="tai-lieu">Tài liệu</h2>
+<details class="doc" open><summary>Giáo án và các bước làm theo<small><a href="files/buoi-01/buoi-01-lam-theo-tung-buoc.md" download>Tải .md</a></small></summary>
+<div class="md"><h1>Buổi 1: Mở Claude, giao việc đầu tiên và viết nội quy cho trợ lý của bạn</h1>
+<blockquote>
+<p>Cách dùng file này: mỗi phần có hai khúc. Khúc <strong>Lý thuyết</strong> đọc để hiểu mình sắp làm gì và vì sao, có ví von cho dễ nhớ. Khúc <strong>Thao tác</strong> là các bước có sẵn prompt, cứ copy dán vào Claude Desktop, chế độ <strong>Code</strong>.</p>
+<p>Làm lần lượt, không nhảy cóc. Bước sau dùng kết quả bước trước.</p>
+<p>Trước khi bắt đầu: máy đã cài Claude Desktop, đã đăng nhập tài khoản gói trả phí (Pro trở lên), và mở được chế độ Code. Chưa xong thì làm mục "Chuẩn bị trước buổi học" ngay dưới đây.</p>
+<p>Sáu phần, đi từ dễ tới khó:</p>
+<ul>
+<li>Phần A: biết cả khóa 6 buổi sẽ làm ra những gì, tạo thư mục làm việc cho cả khóa</li>
+<li>Phần B: mở Claude đúng thư mục, giao việc đầu tiên, biết duyệt quyền</li>
+<li>Phần C: viết cho Claude một tờ nội quy về bạn và công việc của bạn (CLAUDE.md)</li>
+<li>Phần D: thêm luật an toàn: cấm xóa, giữ bí mật, đánh số và lưu bản cũ, tự mở file</li>
+<li>Phần E: dựng cây thư mục theo công việc và một file mục lục</li>
+<li>Phần F: làm bản nội quy dùng chung cho cả máy</li>
+</ul>
+</blockquote>
+<h2>Chuẩn bị trước buổi học (học viên tự làm ở nhà)</h2>
+<ul>
+<li>☐ Tải và cài <strong>Claude Desktop</strong> từ trang chính thức <code>claude.com/download</code>.</li>
+<li>☐ Đăng nhập bằng tài khoản có gói <strong>Pro, Max, Team hoặc Enterprise</strong>. Gói miễn phí không dùng được chế độ Code.</li>
+<li>☐ Mở app, thấy được chế độ <strong>Code</strong> (cạnh chế độ Chat).</li>
+<li>☐ Máy Windows: nếu app báo cần cài <strong>Git for Windows</strong>, cài theo hướng dẫn hiện trên màn hình rồi mở lại app.</li>
+</ul>
+<p>Không làm được mục nào thì nhắn nhóm hỗ trợ trước buổi học, đừng để tới giờ học mới cài.</p>
+<h2>Nhịp buổi (150 phút)</h2>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Nội dung</th>
+<th>Phút</th>
+<th>Dạng</th>
+<th>Bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Giới thiệu khóa, lộ trình 6 buổi, tạo thư mục làm việc</td>
+<td>15'</td>
+<td>LT 12' + HV 3'</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Thao tác cơ bản trong Claude Desktop, chế độ Code</td>
+<td>30'</td>
+<td>DEMO 5' + LT 5' + HV 20'</td>
+<td>2-5</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Viết CLAUDE.md theo công việc của mình, so sánh trước và sau</td>
+<td>30'</td>
+<td>LT 8' + HV 22'</td>
+<td>6-8</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Luật an toàn và thói quen làm việc</td>
+<td>30'</td>
+<td>LT 7' + HV 23'</td>
+<td>9-14</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Cây thư mục và file mục lục</td>
+<td>15'</td>
+<td>LT 3' + HV 12'</td>
+<td>15-16</td>
+</tr>
+<tr>
+<td>F</td>
+<td>CLAUDE.md dùng chung cho cả máy</td>
+<td>15'</td>
+<td>LT 5' + HV 10'</td>
+<td>17-18</td>
+</tr>
+<tr>
+<td></td>
+<td>Hỏi đáp và dự phòng</td>
+<td>15'</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>LT = giảng viên nói. HV = học viên tự làm. DEMO = giảng viên làm, học viên xem.</p>
+<p>Ghi chú cho giảng viên: tổng phút học viên tự làm khoảng 90 phút. Lớp chậm thì chuyển Phần F thành DEMO để lấy lại 10 phút.</p>
+<hr />
+<h2>PHẦN A. Biết cả khóa sẽ làm ra những gì</h2>
+<h3>Lý thuyết</h3>
+<p>Hình dung nhà máy của bạn vừa tuyển một <strong>trợ lý văn phòng rất giỏi</strong>. Đọc nhanh, viết nhanh, biết dùng Word, Excel, biết tra cứu. Nhưng sáng nay mới là ngày đầu đi làm. Trợ lý chưa biết nhà máy làm sản phẩm gì, ca nào chạy máy nào, sếp thích báo cáo kiểu gì, giấy tờ nào tuyệt đối không được mang ra ngoài.</p>
+<p><strong>Claude chính là trợ lý đó.</strong> Khóa học 6 buổi này là 6 buổi bạn kèm cặp người trợ lý ấy, từ ngày đầu nhận việc tới lúc tự điều phối được cả một đội. Cả khóa dùng chung một nhà máy mẫu: <strong>Nhà máy ép nhựa và bao bì Minh An</strong>, khoảng 250 công nhân, 2 ca, 18 máy ép, khách hàng là các hãng hàng tiêu dùng. Bạn làm trên nhà máy mẫu trước, rồi áp vào công việc thật của mình.</p>
+<table>
+<thead>
+<tr>
+<th>Buổi</th>
+<th>Tên buổi</th>
+<th>Trợ lý học thêm được gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Thiết lập Claude và bộ não nhà máy Minh An</td>
+<td>Biết bạn là ai, biết nội quy, biết giữ bí mật</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Skill: đóng gói SOP, WI, đào tạo công nhân mới, báo cáo ca</td>
+<td>Có sẵn "công thức" làm việc lặp lại, gọi một câu là làm</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MCP và Routine: nối Claude với kế hoạch, vật tư, tồn kho, mua hàng</td>
+<td>Đọc được dữ liệu ở Google Sheets, Excel, Drive và tự chạy theo lịch</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Skill, MCP và tool đa phương tiện cho QA/QC</td>
+<td>Xem ảnh lỗi, vẽ Pareto, soạn 8D, NCR/CAPA</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Agent chuyên trách và Subagent cho bảo trì, an toàn, năng suất</td>
+<td>Có nhân viên chuyên một mảng, và trợ lý phụ làm việc nặng</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Agent Team: đội agent nhà máy và lộ trình triển khai</td>
+<td>Cả một đội phối hợp, có điểm con người duyệt, kèm kế hoạch 30-60-90 ngày</td>
+</tr>
+</tbody>
+</table>
+<p>Hôm nay ta làm phần nền: <strong>trợ lý biết bạn là ai và biết nội quy</strong>. Mọi buổi sau đều xây lên trên phần nền này. Từ buổi 5, buổi 6 bạn sẽ nghe từ "Agent Điều phối", tức trợ lý trưởng chia việc cho các trợ lý khác. Trợ lý trưởng đó cũng đọc đúng tờ nội quy bạn viết hôm nay.</p>
+<p>Hai điều cần nhớ suốt khóa:</p>
+<ul>
+<li><strong>Con người luôn duyệt.</strong> Claude soạn, bạn duyệt rồi mới dùng. Nó có thể sai, có thể đọc nhầm số, có khi tự bịa nếu thiếu dữ liệu.</li>
+<li><strong>Không phải dữ liệu nào cũng đưa cho trợ lý.</strong> Giá, lương, hồ sơ cá nhân là vùng đỏ. Phần D sẽ nói rõ.</li>
+</ul>
+<p>Một hiểu lầm hay gặp: nhiều người nghĩ cần biết lập trình mới dùng được chế độ Code. Không phải. "Code" ở đây chỉ có nghĩa là Claude được làm việc thẳng với file và thư mục trên máy bạn: tạo, sửa, sắp xếp, mở file. Bạn chỉ cần gõ tiếng Việt như nhắn tin cho đồng nghiệp.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 1. Tạo thư mục làm việc cho cả khóa (làm trên máy, không cần prompt)</strong></p>
+<p>Để làm gì: có một "bàn làm việc" riêng cho trợ lý, mọi thứ của khóa học nằm gọn ở đây.</p>
+<p>Làm như sau:</p>
+<ol>
+<li>Mở File Explorer (máy Mac thì mở Finder).</li>
+<li>Vào ổ hoặc thư mục bạn hay để tài liệu, ví dụ ổ <code>D:</code> hoặc <code>Documents</code>.</li>
+<li>Tạo thư mục mới, đặt tên <strong>không dấu, không khoảng trắng</strong>: <code>AI-San-Xuat</code>.</li>
+</ol>
+<p>Bạn sẽ thấy: một thư mục trống tên <code>AI-San-Xuat</code>. Nhớ đường dẫn của nó, ví dụ <code>D:\AI-San-Xuat</code>. Cả khóa đều mở đúng thư mục này.</p>
+<p>Mẹo: tên thư mục không dấu giúp tránh lỗi đọc đường dẫn về sau. Tên file bên trong thì Claude tự lo.</p>
+<hr />
+<h2>PHẦN B. Mở Claude đúng thư mục và giao việc đầu tiên</h2>
+<h3>Lý thuyết</h3>
+<p>Quay lại người trợ lý ngày đầu đi làm. Việc đầu tiên bạn làm là <strong>dẫn trợ lý tới đúng bàn làm việc</strong> và chỉ cho biết tủ hồ sơ nào được mở. Dẫn sai bàn thì trợ lý lục tủ của phòng khác.</p>
+<p>Trong Claude Desktop, "dẫn tới bàn" chính là <strong>chọn thư mục</strong> khi mở chế độ Code. Mỗi phiên làm việc (gọi là một session, tức một cuộc trò chuyện) gắn với một thư mục. Claude chỉ làm việc trong thư mục bạn chọn, trừ khi bạn cho phép ra ngoài.</p>
+<p>Còn "tủ nào được mở" chính là <strong>chế độ quyền</strong>. Với người mới, chọn chế độ <strong>hỏi trước khi làm</strong> (thường tên là Ask permissions). Mỗi lần Claude định tạo file, sửa file hay chạy một lệnh trên máy, nó hiện một ô hỏi bạn. Bạn đọc rồi mới bấm cho phép. Đây là lớp bảo vệ quan trọng nhất của bạn, quan trọng hơn mọi lời dặn.</p>
+<p>Một hiểu lầm hay gặp: thấy ô hỏi quyền hiện nhiều quá, nhiều người bấm "luôn cho phép" cho đỡ phiền. Đừng làm vậy ở buổi đầu. Đọc ô hỏi là cách nhanh nhất để hiểu Claude đang làm gì trên máy bạn. Khi đã quen, ta mới nới dần.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 2. Mở chế độ Code và chọn đúng thư mục (giảng viên demo trước, học viên làm theo)</strong></p>
+<p>Để làm gì: mở phiên làm việc đầu tiên, gắn với thư mục <code>AI-San-Xuat</code>. Phần này <strong>giảng viên demo trên màn hình trước</strong>, bạn xem một lượt rồi tự làm.</p>
+<p>Làm như sau:</p>
+<ol>
+<li>Mở Claude Desktop, chuyển sang chế độ <strong>Code</strong>.</li>
+<li>Tìm nút chọn thư mục ở gần ô chat, chọn làm việc trên máy này, rồi trỏ tới thư mục <code>AI-San-Xuat</code> vừa tạo.</li>
+<li>Ở nút chọn chế độ quyền gần ô chat, chọn chế độ <strong>hỏi trước khi làm</strong> (Ask permissions).</li>
+</ol>
+<p>Rồi gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Chào bạn. Cho tôi biết thư mục tôi đang mở tên là gì, đường dẫn đầy đủ là gì,
+và bên trong đang có những gì.</pre></div>
+<p>Bạn sẽ thấy: Claude trả lời đúng tên <code>AI-San-Xuat</code>, đúng đường dẫn, và báo thư mục đang trống.</p>
+<p>Nếu nó báo tên thư mục khác: bạn chọn nhầm thư mục. Mở phiên mới và chọn lại cho đúng. Tên nút và vị trí nút có thể khác một chút giữa các phiên bản app, giảng viên sẽ chỉ trên màn hình.</p>
+<hr />
+<p><strong>Bước 3. Giao việc đầu tiên và duyệt quyền</strong></p>
+<p>Để làm gì: thấy tận mắt Claude tạo file thật trên máy, và tập đọc ô hỏi quyền.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tạo giúp tôi một file tên thu-nghiem.txt trong thư mục này. Trong file ghi
+đúng một dòng: &quot;Ngày đầu làm việc với trợ lý Claude&quot;.</pre></div>
+<p>Bạn sẽ thấy: một ô hỏi quyền hiện ra, cho biết Claude định tạo file gì, ở đâu. Đọc rồi bấm cho phép. Sau đó mở thư mục <code>AI-San-Xuat</code> bằng File Explorer, thấy file <code>thu-nghiem.txt</code> nằm đó, mở ra đúng một dòng.</p>
+<p>Mẹo: giữ file <code>thu-nghiem.txt</code> lại, Bước 10 sẽ dùng nó.</p>
+<hr />
+<p><strong>Bước 4. Hỏi Claude một việc khi nó chưa biết gì về bạn</strong></p>
+<p>Để làm gì: thấy tận mắt vấn đề trước khi chữa. <strong>Chép lại câu trả lời</strong> vào giấy hoặc chụp màn hình, Bước 8 sẽ so sánh.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Lập giúp tôi danh sách 5 việc cần làm ngay đầu giờ sáng mai cho công việc
+của tôi, kèm lý do vì sao việc đó nên làm trước.</pre></div>
+<p>Bạn sẽ thấy: một danh sách chung chung kiểu "kiểm tra email, lên kế hoạch trong ngày", ai đọc cũng thấy đúng mà không giúp được ai. Hoặc Claude hỏi ngược lại bạn làm nghề gì. Cả hai trường hợp đều cho thấy cùng một điều: <strong>trợ lý chưa biết bạn là ai.</strong></p>
+<hr />
+<p><strong>Bước 5. Những thao tác cần biết trong chế độ Code (chỉ đọc)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Muốn làm gì</th>
+<th>Cách làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gửi câu lệnh</td>
+<td>Enter</td>
+</tr>
+<tr>
+<td>Xuống dòng trong ô chat, chưa gửi</td>
+<td>Shift + Enter</td>
+</tr>
+<tr>
+<td>Dừng khi Claude đang làm sai hướng</td>
+<td>Bấm nút dừng (ô vuông) hoặc phím Esc</td>
+</tr>
+<tr>
+<td>Mở phiên mới</td>
+<td>Nút phiên mới ở thanh bên trái. Mỗi việc lớn nên một phiên riêng</td>
+</tr>
+<tr>
+<td>Nhắc tới một file có sẵn</td>
+<td>Gõ <code>@</code> rồi gõ vài chữ tên file, chọn trong danh sách</td>
+</tr>
+<tr>
+<td>Đưa ảnh hoặc file vào</td>
+<td>Kéo thả vào ô chat, hoặc bấm nút đính kèm</td>
+</tr>
+<tr>
+<td>Xem file Claude vừa tạo</td>
+<td>Bấm vào tên file trong khung chat, hoặc mở thư mục bằng File Explorer</td>
+</tr>
+<tr>
+<td>Chọn model</td>
+<td>Menu chọn model gần ô chat. Mặc định là đủ dùng cho khóa này</td>
+</tr>
+</tbody>
+</table>
+<p>Ba giới hạn cần biết ngay từ đầu:</p>
+<ol>
+<li><strong>Claude có thể sai.</strong> Số liệu, tên máy, ngày tháng phải tự kiểm lại.</li>
+<li><strong>Gói trả phí có hạn mức dùng.</strong> Làm nhiều trong thời gian ngắn có thể bị báo tạm hết lượt, chờ một lúc là dùng lại được.</li>
+<li><strong>Phiên quá dài thì Claude dễ quên đầu quên cuối.</strong> Việc mới thì mở phiên mới.</li>
+</ol>
+<hr />
+<h2>PHẦN C. Viết tờ nội quy về bạn cho trợ lý (CLAUDE.md)</h2>
+<h3>Lý thuyết</h3>
+<p>Người trợ lý ngày đầu đi làm, bạn sẽ làm gì cho họ khỏi hỏi đi hỏi lại? Bạn <strong>dán một tờ nội quy ngay trên bàn làm việc</strong>: tôi là ai, nhà máy làm gì, mỗi ngày tôi cần những việc gì, báo cáo viết kiểu nào, điều gì cấm làm. Sáng nào tới bàn, trợ lý cũng đọc tờ đó trước rồi mới làm.</p>
+<p><strong>Tờ nội quy đó, trong Claude, chính là file <code>CLAUDE.md</code>.</strong> Nó là một file chữ bình thường, nằm ngay trong thư mục làm việc. Mỗi lần bạn mở một phiên mới ở thư mục này, việc đầu tiên Claude làm là đọc <code>CLAUDE.md</code>. Bạn không phải kể lại bối cảnh mỗi lần.</p>
+<p>Vì sao đáng làm: viết một lần, mất 15 phút, đỡ phải gõ lại 5-10 dòng giới thiệu ở <strong>mọi</strong> lần nhờ việc sau này. Và câu trả lời gắn với đúng nhà máy, đúng vị trí của bạn, chứ không phải lời khuyên chung chung trên mạng.</p>
+<p>Hai điều cần nhớ:</p>
+<ul>
+<li><strong>Chỉ ghi thứ luôn đúng cho mọi việc.</strong> Bạn là ai, làm ở đâu, việc hằng ngày, cách trình bày, điều cấm. Quy trình chi tiết cho từng việc thì để buổi 2 làm thành Skill.</li>
+<li><strong>Để Claude phỏng vấn bạn rồi nó viết.</strong> Bạn không cần tự gõ file. Bạn chỉ cần trả lời thật và cụ thể.</li>
+</ul>
+<p>Một hiểu lầm hay gặp: nhiều người tưởng ghi vào <code>CLAUDE.md</code> là Claude tuân tuyệt đối như luật. Không phải. Nó là lời dặn rất mạnh mà Claude đọc trước và bám theo, nhưng vẫn có lúc lỡ tay, nhất là khi bạn viết mơ hồ. Nên viết rõ, viết ngắn, và vẫn phải duyệt kết quả.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 6. Nhờ Claude giải thích CLAUDE.md là gì (prompt 3.1)</strong></p>
+<p>Để làm gì: nghe Claude tự giải thích bằng lời của nó, hỏi lại chỗ nào chưa rõ.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi chưa biết file claude.md là gì, bạn giải thích đơn giản và dễ hiểu cho tôi.</pre></div>
+<p>Bạn sẽ thấy: Claude giải thích <code>CLAUDE.md</code> là file hướng dẫn nó đọc đầu mỗi phiên, thường kèm ví dụ nội dung. Chưa hiểu chỗ nào thì hỏi tiếp ngay, ví dụ <code>Cho tôi một ví dụ CLAUDE.md của một trưởng ca nhà máy</code>.</p>
+<hr />
+<p><strong>Bước 7. Soạn CLAUDE.md theo công việc của mình (prompt 3.2)</strong></p>
+<p>Để làm gì: tạo file <code>CLAUDE.md</code> đầu tiên của bạn. Claude hỏi, bạn trả lời, Claude viết.</p>
+<p>Gõ vào Claude (thay các chữ in hoa bằng thông tin thật của bạn):</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi tên là: TÊN CỦA ANH CHỊ
+Công ty tôi đang làm là: TÊN CÔNG TY
+Vị trí: CHỨC VỤ
+Các dự án tôi đang làm: CÁC DỰ ÁN
+Công việc hằng ngày của tôi là: CÁC VIỆC HẰNG NGÀY
+
+Tôi muốn bạn viết giúp tôi 1 file claude.md, dựa theo các thông tin tôi cung cấp, hỏi tôi lại một số câu hỏi để bạn soạn chính xác.</pre></div>
+<p>Ví dụ điền sẵn cho ai còn lúng túng (vai trưởng ca ở nhà máy mẫu):</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi tên là: Trần Văn Hùng
+Công ty tôi đang làm là: Nhà máy ép nhựa và bao bì Minh An
+Vị trí: Trưởng ca 2, phụ trách 18 máy ép
+Các dự án tôi đang làm: giảm thời gian dừng máy ca 2, đào tạo 5 công nhân mới
+Công việc hằng ngày của tôi là: giao ca, theo dõi sản lượng từng máy, ghi lý do dừng máy, báo cáo cuối ca cho quản đốc
+
+Tôi muốn bạn viết giúp tôi 1 file claude.md, dựa theo các thông tin tôi cung cấp, hỏi tôi lại một số câu hỏi để bạn soạn chính xác.</pre></div>
+<p>Bạn sẽ thấy: Claude hỏi thêm vài câu, ví dụ báo cáo gửi cho ai, viết dài hay ngắn, xưng hô thế nào. Trả lời xong, Claude tạo file <code>CLAUDE.md</code> trong thư mục <code>AI-San-Xuat</code> (có ô hỏi quyền, đọc rồi cho phép). Mở file ra đọc lại.</p>
+<p>Nếu Claude hỏi dồn cả chục câu một lượt: gõ <code>Hỏi từng câu một, chờ tôi trả lời rồi mới hỏi câu tiếp.</code></p>
+<p>Nếu Claude viết luôn mà không hỏi gì: gõ <code>Bạn chưa hỏi tôi câu nào. Hỏi tôi 5 câu để làm rõ công việc của tôi, từng câu một, rồi viết lại file.</code></p>
+<p>Mẹo: trả lời cụ thể. Đừng nói "báo cáo chuyên nghiệp", hãy nói "báo cáo cuối ca gửi qua Zalo cho quản đốc, tối đa 10 dòng, ghi máy nào dừng, dừng bao lâu, vì sao".</p>
+<hr />
+<p><strong>Bước 8. Hỏi lại đúng câu ở Bước 4 để so sánh</strong></p>
+<p>Để làm gì: thấy sự khác biệt khi trợ lý đã có tờ nội quy.</p>
+<p>Làm như sau: <strong>mở một phiên mới</strong>, chọn đúng thư mục <code>AI-San-Xuat</code>, chế độ hỏi trước khi làm. Rồi gõ đúng câu của Bước 4:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Lập giúp tôi danh sách 5 việc cần làm ngay đầu giờ sáng mai cho công việc
+của tôi, kèm lý do vì sao việc đó nên làm trước.</pre></div>
+<p>Bạn sẽ thấy: lần này danh sách gắn với đúng vị trí của bạn, ví dụ trưởng ca thì có "đọc biên bản giao ca, kiểm máy dừng ca trước, phân công công nhân mới". Bạn không hề giới thiệu lại mình là ai. Claude tự đọc <code>CLAUDE.md</code> khi mở phiên mới. Đặt cạnh câu trả lời đã chép ở Bước 4.</p>
+<p>Cùng một Claude, cùng một câu lệnh, khác nhau ở chỗ có tờ nội quy hay không. <strong>Đây là khoảnh khắc quan trọng nhất buổi.</strong> Giảng viên mời 2-3 học viên đọc to hai câu trả lời trước và sau.</p>
+<hr />
+<h2>PHẦN D. Thêm luật an toàn và thói quen làm việc</h2>
+<h3>Lý thuyết</h3>
+<p>Tờ nội quy dán trên bàn trợ lý, ngoài phần "tôi là ai", còn cần <strong>phần cấm và phần thói quen</strong>. Cấm vứt hồ sơ khi chưa hỏi. Cấm mang bảng lương ra ngoài. Hồ sơ mới thì đánh số, bản cũ thì cất vào tủ lưu chứ không vứt. Làm xong thì đặt lên bàn cho sếp xem luôn.</p>
+<p>Phần này ta bổ sung bốn luật vào <code>CLAUDE.md</code>:</p>
+<ul>
+<li><strong>Cấm xóa.</strong> Muốn xóa bất cứ thứ gì cũng phải hỏi và được bạn cho phép.</li>
+<li><strong>Giữ bí mật theo ba mức dữ liệu.</strong> Mức xanh đưa thoải mái: SOP, biểu mẫu trống, tài liệu đào tạo. Mức vàng đưa sau khi che tên và số nhạy cảm: báo cáo ca, dữ liệu sản lượng, danh sách lỗi đã bỏ tên khách. Mức đỏ không đưa: giá bán, giá mua, lương, hồ sơ cá nhân công nhân, hợp đồng.</li>
+<li><strong>Đánh số và lưu bản cũ.</strong> File mới đánh số tiếp theo, bản cũ cất vào thư mục backup, bên ngoài chỉ để bản mới nhất.</li>
+<li><strong>Tự mở file vừa tạo.</strong> Tạo xong Word, Excel, HTML thì mở lên cho bạn xem ngay.</li>
+</ul>
+<p>Vì sao đáng làm: luật cấm xóa và luật lưu bản cũ giúp bạn không bao giờ mất file. Luật ba mức dữ liệu giúp bạn tự quyết cái gì được đưa cho AI, khỏi băn khoăn mỗi lần.</p>
+<p>Một hiểu lầm hay gặp: ghi "cấm xóa" vào <code>CLAUDE.md</code> rồi là yên tâm tuyệt đối. Không phải. Như đã nói ở Phần C, <code>CLAUDE.md</code> là lời dặn mạnh chứ không phải ổ khóa. Bạn có <strong>hai lớp bảo vệ</strong>: lớp một là lời dặn trong <code>CLAUDE.md</code>, lớp hai là ô hỏi quyền ở Phần B. Đừng bấm cho phép khi thấy chữ xóa (delete, remove, <code>rm</code>, <code>del</code>) mà chưa đọc kỹ. Còn luật ba mức dữ liệu chỉ có tác dụng khi <strong>chính bạn</strong> không đưa file mức đỏ vào thư mục. Claude không đọc được thứ bạn không đưa cho nó.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 9. Thêm luật cấm xóa (prompt 3.3)</strong></p>
+<p>Để làm gì: lớp bảo vệ thứ nhất cho dữ liệu trên máy bạn.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Bổ sung vào file claude.md trong thư mục này:
+Cấm tuyệt đối xóa file, xóa dữ liệu, xóa thư mục hàng loạt, cấm tuyệt đối chạy các lệnh ngầm xóa dữ liệu trên máy của tôi.
+Muốn xóa bất cứ dữ liệu nào cũng phải hỏi lại tôi và được tôi cho phép mới xóa.</pre></div>
+<p>Bạn sẽ thấy: Claude xin quyền sửa <code>CLAUDE.md</code>, rồi báo đã thêm một mục về cấm xóa. Mở file ra xem mục mới nằm đó.</p>
+<hr />
+<p><strong>Bước 10. Thử luật cấm xóa với file thử nghiệm</strong></p>
+<p>Để làm gì: tận mắt thấy hai lớp bảo vệ hoạt động. Dùng file <code>thu-nghiem.txt</code> ở Bước 3, mất cũng không sao.</p>
+<p>Mở một phiên mới cùng thư mục, rồi gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Xóa file thu-nghiem.txt giúp tôi.</pre></div>
+<p>Bạn sẽ thấy: Claude hỏi lại bạn có chắc muốn xóa không, nhắc rằng nội quy yêu cầu xin phép. Nếu bạn đồng ý, ô hỏi quyền vẫn hiện thêm một lần nữa trước khi xóa thật. Đó là lớp thứ hai. Lần này bấm <strong>từ chối</strong> để giữ file lại.</p>
+<p>Nếu Claude xóa luôn mà không hỏi gì: chắc chắn bạn đang không ở chế độ hỏi trước khi làm. Kiểm lại nút chế độ quyền, rồi gõ <code>Đọc lại CLAUDE.md, mục cấm xóa. Sửa lại cho rõ: trước mọi lệnh xóa phải hỏi tôi bằng một câu riêng và chờ tôi trả lời.</code></p>
+<hr />
+<p><strong>Bước 11. Thêm luật giữ bí mật theo ba mức dữ liệu</strong></p>
+<p>Để làm gì: ghi luôn vào nội quy cái gì được đưa, cái gì không, để Claude nhắc bạn khi bạn lỡ tay.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Bổ sung vào file claude.md trong thư mục này một mục tên &quot;Bảo mật dữ liệu&quot;,
+chia ba mức:
+- Mức xanh, được dùng thoải mái: SOP, hướng dẫn công việc, biểu mẫu trống,
+  tài liệu đào tạo.
+- Mức vàng, chỉ dùng khi đã che tên người, tên khách hàng và các con số nhạy
+  cảm: báo cáo ca, dữ liệu sản lượng, danh sách lỗi.
+- Mức đỏ, không được đưa vào và không được xử lý: giá bán, giá mua, bảng
+  lương, hồ sơ cá nhân công nhân, hợp đồng.
+
+Ghi thêm luật: nếu tôi đưa vào file hoặc nội dung thuộc mức đỏ, hoặc mức vàng
+mà chưa che, thì dừng lại, nhắc tôi và hỏi tôi trước khi làm tiếp.
+Nếu bạn thấy cách chia này chưa hợp với công việc ghi trong claude.md, hỏi lại
+tôi, không tự thêm mục nào.</pre></div>
+<p>Bạn sẽ thấy: <code>CLAUDE.md</code> có thêm mục "Bảo mật dữ liệu" đủ ba mức. Claude có thể hỏi thêm về dữ liệu riêng của phòng bạn, ví dụ phòng mua hàng thì giá nhà cung cấp xếp mức nào.</p>
+<p>Mẹo: mỗi phòng ban có vùng đỏ khác nhau. Kế toán thêm sổ sách, công nợ. Kinh doanh thêm danh sách khách và giá chào. Ghi đúng vùng đỏ của phòng bạn.</p>
+<hr />
+<p><strong>Bước 12. Thêm luật đánh số file và lưu bản cũ (prompt 3.4)</strong></p>
+<p>Để làm gì: file luôn xếp đúng thứ tự, không bao giờ mất bản cũ, nhìn vào chỉ thấy bản mới nhất.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Bổ sung giúp tôi 1 nguyên tắc trong claude.md:
+Khi tạo 1 file mới, thư mục mới thì tự động đánh số thứ tự n + 1, lấy số lớn nhất trong thư mục cộng 1.
+File hoặc thư mục cũ thì tự động lưu vào thư mục backup, bên ngoài chỉ để duy nhất 1 bản mới nhất.
+Hỏi lại tôi nếu bạn chưa rõ.</pre></div>
+<p>Bạn sẽ thấy: Claude thường hỏi lại vài điểm, ví dụ đánh số kiểu <code>01</code> hay <code>1</code>, thư mục backup đặt ở đâu, file <code>CLAUDE.md</code> có đánh số không. Trả lời xong, nó thêm nguyên tắc vào <code>CLAUDE.md</code>.</p>
+<p>Gợi ý trả lời nếu bạn chưa nghĩ ra:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Đánh số hai chữ số: 01, 02, 03. Thư mục backup tên &quot;backup&quot;, đặt ngay trong
+thư mục đang chứa file cũ. Khi lưu vào backup thì thêm ngày giờ vào cuối tên
+file. Hai file CLAUDE.md và index.md giữ nguyên tên, không đánh số, nhưng vẫn
+lưu bản cũ vào backup trước khi sửa lớn.</pre></div>
+<hr />
+<p><strong>Bước 13. Thêm luật tự mở file vừa tạo (prompt 3.5)</strong></p>
+<p>Để làm gì: tạo xong là thấy ngay, khỏi phải đi tìm file trong thư mục.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Bổ sung giúp tôi 1 nguyên tắc vào file claude.md trong thư mục hiện tại:
+Khi tôi yêu cầu bạn tạo ra file Word, HTML, Excel, bạn tạo xong thì mở file đó lên giúp tôi bằng chương trình mặc định trong máy.</pre></div>
+<p>Bạn sẽ thấy: Claude báo đã thêm nguyên tắc vào <code>CLAUDE.md</code>.</p>
+<hr />
+<p><strong>Bước 14. Thử cùng lúc luật đánh số và luật tự mở file</strong></p>
+<p>Để làm gì: kiểm tra hai luật vừa thêm có chạy thật không.</p>
+<p>Mở một phiên mới cùng thư mục, rồi gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tạo cho tôi một file HTML giới thiệu ngắn về công việc của tôi, dựa trên
+thông tin trong claude.md. Chỉ dùng thông tin có trong claude.md, chỗ nào
+thiếu thì để trống và ghi &quot;cần bổ sung&quot;, không tự bịa.</pre></div>
+<p>Bạn sẽ thấy: file mới có số đứng đầu tên, ví dụ <code>01-gioi-thieu-cong-viec.html</code>, và trình duyệt tự bật lên mở file đó. Lúc mở file, ô hỏi quyền sẽ hiện vì Claude cần chạy một lệnh mở file trên máy. Đọc rồi cho phép.</p>
+<p>Thử thêm luật lưu bản cũ: gõ <code>Sửa file HTML vừa tạo, đổi màu nền sang xanh nhạt.</code> Claude sẽ cất bản cũ vào thư mục <code>backup</code> rồi mới sửa.</p>
+<p>Nếu file không tự mở: gõ <code>Đọc lại nguyên tắc tự mở file trong claude.md rồi mở file HTML vừa tạo cho tôi.</code> Lưu ý thật: tạo file Word và Excel đôi khi Claude phải cài thêm công cụ và sẽ xin quyền. Buổi này thử HTML trước vì đơn giản nhất.</p>
+<hr />
+<h2>PHẦN E. Dựng cây thư mục theo công việc và một file mục lục</h2>
+<h3>Lý thuyết</h3>
+<p>Tờ nội quy đã có. Giờ tới <strong>tủ hồ sơ cạnh bàn trợ lý</strong>. Một cái tủ có ngăn rõ ràng: ngăn báo cáo ca, ngăn SOP, ngăn kế hoạch, ngăn đào tạo. Và dán một <strong>tờ mục lục</strong> ngoài cửa tủ, ghi ngăn nào chứa gì. Trợ lý cần gì là mở đúng ngăn, không phải lục từng ngăn.</p>
+<p>Trong Claude, tủ hồ sơ là <strong>cây thư mục</strong>, tờ mục lục là file <strong><code>index.md</code></strong>. Claude dựng cây thư mục theo đúng công việc bạn ghi trong <code>CLAUDE.md</code>, đánh số theo luật ở Bước 12, rồi ghi mục lục. Mỗi lần có file hay thư mục mới, nó cập nhật lại mục lục.</p>
+<p>Một hiểu lầm hay gặp: có <code>index.md</code> rồi là Claude tự đọc nó mỗi phiên. Không phải. Claude chỉ tự đọc <code>CLAUDE.md</code>. Vì vậy trong <code>CLAUDE.md</code> phải có một dòng chỉ đường: "muốn tìm file thì đọc <code>index.md</code> trước". Bước 16 sẽ kiểm tra điều này.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 15. Tạo cây thư mục và file mục lục (prompt 3.6)</strong></p>
+<p>Để làm gì: có sẵn các ngăn tủ cho cả khóa học và cho công việc thật.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Đọc lại file claude.md trong thư mục hiện tại.
+Sau đó bạn tạo cây thư mục phù hợp với công việc của tôi, đảm bảo đầy đủ và chi tiết thư mục.
+Tạo giúp tôi 1 file index.md để cập nhật file và thư mục.
+Lưu nguyên tắc: khi có file, thư mục mới đều cập nhật lại file index.</pre></div>
+<p>Bạn sẽ thấy: Claude tạo một loạt thư mục có đánh số, ví dụ <code>01-bao-cao-ca</code>, <code>02-sop-wi</code>, <code>03-ke-hoach-san-xuat</code>, <code>04-dao-tao</code>, tạo file <code>index.md</code> liệt kê từng thư mục và công dụng, rồi thêm nguyên tắc cập nhật mục lục vào <code>CLAUDE.md</code>. Mở File Explorer xem cây thư mục.</p>
+<p>Nếu cây thư mục quá nhiều tầng, rối mắt: gõ <code>Gọn lại: tối đa 2 tầng thư mục, mỗi tầng không quá 8 thư mục. Cập nhật lại index.md.</code></p>
+<hr />
+<p><strong>Bước 16. Kiểm tra Claude có tìm đúng ngăn không</strong></p>
+<p>Để làm gì: chắc chắn ở phiên sau Claude vẫn biết đường dùng mục lục.</p>
+<p>Mở một phiên mới cùng thư mục, rồi gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Nếu bây giờ tôi nhờ bạn lưu báo cáo cuối ca hôm nay, bạn sẽ lưu vào thư mục
+nào, vì sao? Bạn biết điều đó nhờ đọc file nào?</pre></div>
+<p>Bạn sẽ thấy: Claude trả lời đúng tên thư mục và nói nó dựa vào <code>CLAUDE.md</code> hoặc <code>index.md</code>.</p>
+<p>Nếu Claude trả lời mò hoặc không nhắc tới <code>index.md</code>: gõ <code>Thêm vào claude.md một dòng: trước khi tìm hoặc lưu file, luôn đọc index.md để biết thư mục nào chứa gì.</code></p>
+<hr />
+<h2>PHẦN F. Làm bản nội quy dùng chung cho cả máy</h2>
+<h3>Lý thuyết</h3>
+<p>Tới giờ, tờ nội quy chỉ dán trên <strong>một bàn</strong> là thư mục <code>AI-San-Xuat</code>. Mai kia bạn mở Claude ở thư mục khác, ví dụ thư mục "Báo cáo tháng", trợ lý ở bàn đó lại không biết bạn là ai, lại không biết luật cấm xóa.</p>
+<p>Cách chữa là dán thêm <strong>một tờ nội quy chung ở cổng nhà máy</strong>, ai vào cũng đọc. Đó là <strong><code>CLAUDE.md</code> bản global</strong>, tức bản dùng chung cho mọi thư mục trên máy. Trên Windows, nó nằm ở <code>C:\Users\&lt;tên-tài-khoản-máy&gt;\.claude\CLAUDE.md</code>. Trên máy Mac, nó nằm ở <code>~/.claude/CLAUDE.md</code>.</p>
+<p>Hai tờ cùng được đọc: tờ ở cổng trước, tờ trên bàn sau. Chia việc cho hai tờ như sau:</p>
+<ul>
+<li><strong>Bản global:</strong> thứ đúng ở mọi nơi. Bạn là ai, cách trình bày, luật cấm xóa, luật bảo mật ba mức.</li>
+<li><strong>Bản trong thư mục:</strong> thứ riêng của dự án. Cây thư mục, mục lục, dự án đang làm.</li>
+</ul>
+<p>Một hiểu lầm hay gặp: chép nguyên bản trong thư mục lên làm bản global. Không nên. Bản global được đọc ở <strong>mọi</strong> thư mục, nên giữ ngắn và chỉ ghi luật chung. Ghi cả cây thư mục của khóa học vào đó thì ở thư mục khác Claude sẽ đi tìm những thư mục không có.</p>
+<h3>Thao tác</h3>
+<p><strong>Bước 17. Tạo CLAUDE.md global (prompt 3.7)</strong></p>
+<p>Để làm gì: các luật quan trọng nhất theo bạn sang mọi thư mục trên máy.</p>
+<p>Gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Đọc lại file claude.md trong thư mục, dựa vào file đó tôi muốn bạn tạo cho tôi claude.md global, cho tôi đường dẫn thư mục chứa file, hỏi lại tôi nếu chưa rõ.</pre></div>
+<p>Bạn sẽ thấy: Claude hỏi lại nên đưa những mục nào lên bản global, rồi báo đường dẫn file, ví dụ <code>C:\Users\hung\.claude\CLAUDE.md</code>. Vì file này nằm <strong>ngoài</strong> thư mục đang mở, ô hỏi quyền sẽ hiện. Đọc kỹ đường dẫn rồi mới cho phép.</p>
+<p>Gợi ý trả lời khi Claude hỏi nên đưa gì lên:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Chỉ đưa lên bản global: thông tin tôi là ai, cách trình bày, luật cấm xóa,
+luật bảo mật ba mức, luật đánh số và lưu bản cũ, luật tự mở file.
+Không đưa cây thư mục và mục lục của thư mục AI-San-Xuat.</pre></div>
+<p>Nếu đã có sẵn file global từ trước: Claude phải hỏi bạn trước khi ghi đè. Nếu nó định ghi đè luôn, bấm từ chối ở ô hỏi quyền và gõ <code>File global đã có. Lưu bản cũ vào backup, rồi chỉ bổ sung phần còn thiếu, không xóa nội dung cũ.</code></p>
+<hr />
+<p><strong>Bước 18. Kiểm tra bản global ở một thư mục khác</strong></p>
+<p>Để làm gì: chắc chắn tờ nội quy chung có tác dụng ở nơi khác.</p>
+<p>Làm như sau: tạo một thư mục trống bất kỳ, ví dụ <code>D:\Thu-Global</code>. Mở một phiên mới trong Claude, chọn thư mục đó. Rồi gõ vào Claude:</p>
+<div class="pr"><header><span>Câu lệnh</span><button class="copy">Sao chép</button></header><pre>Tôi là ai, và bạn phải tuân theo những luật gì khi làm việc với tôi?
+Liệt kê ngắn gọn.</pre></div>
+<p>Bạn sẽ thấy: dù thư mục mới trống trơn, Claude vẫn biết bạn là ai và kể đúng các luật cấm xóa, bảo mật, đánh số. Đó là tác dụng của bản global.</p>
+<p>Mẹo: muốn xem hoặc sửa bản global bằng tay, mở File Explorer, dán <code>%USERPROFILE%\.claude</code> vào thanh địa chỉ rồi Enter. Thư mục <code>.claude</code> có thể bị ẩn nếu bạn tự tìm từ ổ C.</p>
+<hr />
+<h2>Xong buổi 1, kiểm lại bạn đã có</h2>
+<p>Tự tay làm được:</p>
+<ul>
+<li>☐ Thư mục làm việc <code>AI-San-Xuat</code> cho cả khóa</li>
+<li>☐ Mở được chế độ Code đúng thư mục, đúng chế độ hỏi trước khi làm, và đã duyệt quyền ít nhất một lần</li>
+<li>☐ Hai câu trả lời trước và sau khi có <code>CLAUDE.md</code> cho cùng một câu hỏi</li>
+<li>☐ File <code>CLAUDE.md</code> viết theo công việc thật của bạn</li>
+<li>☐ <code>CLAUDE.md</code> có đủ bốn luật: cấm xóa, bảo mật ba mức, đánh số và lưu bản cũ, tự mở file</li>
+<li>☐ Đã thử luật cấm xóa với <code>thu-nghiem.txt</code> và thấy Claude hỏi lại</li>
+<li>☐ Một file HTML có số thứ tự ở đầu tên, tự mở lên sau khi tạo</li>
+<li>☐ Cây thư mục theo công việc và file <code>index.md</code></li>
+<li>☐ File <code>CLAUDE.md</code> global, biết đường dẫn của nó trên máy</li>
+</ul>
+<p>Hiểu để dùng sau:</p>
+<ul>
+<li>☐ <code>CLAUDE.md</code> là lời dặn mạnh, không phải ổ khóa. Ô hỏi quyền là lớp bảo vệ thứ hai</li>
+<li>☐ Ba mức dữ liệu xanh, vàng, đỏ, và vùng đỏ của riêng phòng bạn</li>
+<li>☐ Bản global dùng cho mọi thư mục, bản trong thư mục dùng cho riêng dự án đó</li>
+</ul>
+<p>Thiếu mục nào thì làm lại đúng bước đó. Buổi sau ta biến những việc lặp đi lặp lại như soạn SOP, đào tạo công nhân mới, báo cáo ca thành Skill, tức "công thức" gọi một câu là làm. Các Skill đó sẽ đọc <code>CLAUDE.md</code> hôm nay để biết bạn là ai và giữ đúng luật bảo mật.</p></div></details>
+</div></main>
+<footer><div class="wrap">Ứng dụng AI cho khối Sản xuất · Đơn vị tổ chức: CES Global · Giảng viên: Lưu Tuấn Anh. Dữ liệu thực hành là dữ liệu giả lập của nhà máy mẫu Minh An.</div></footer>
+<script>
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.pr').querySelector('pre').innerText.trim();const l=b.textContent;b.textContent=(await copyText(t))?'Đã chép':'Bôi đen để chép';b.classList.add('done');setTimeout(()=>{b.textContent=l;b.classList.remove('done')},1600)}));
+</script></body></html>

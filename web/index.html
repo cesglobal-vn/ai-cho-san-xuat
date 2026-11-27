@@ -1,0 +1,78 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ứng dụng AI cho khối Sản xuất</title><meta name="description" content="Slide, câu lệnh, tài liệu và file thực hành của khóa Ứng dụng AI cho khối Sản xuất."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--navy:#0E3A97;--night:#071431;--teal:#0699B5;--red:#F0393A;--gold:#F09A00;--green:#1E9E6A;
+--paper:#F2F4F8;--card:#fff;--ink:#0B1A38;--muted:#56637F;--line:#D5DCEA;--code:#0A1530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}}
+:root[data-theme="dark"]{--paper:#0B1224;--card:#121B33;--ink:#E6ECFA;--muted:#9AA8C7;--line:#243154}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:var(--night);color:#EAF0FF}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header.top a{color:#EAF0FF;text-decoration:none;font-weight:700}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap}header.top nav a{font-weight:600;font-size:15px;padding:6px 12px;border-radius:8px;color:#B9C7EA}
+header.top nav a.on,header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.brand{display:flex;align-items:center;gap:10px}.brand i{width:26px;height:26px;border-radius:6px;background:conic-gradient(var(--red) 0 25%,var(--navy) 0 50%,var(--teal) 0 75%,var(--gold) 0)}
+.hero{background:radial-gradient(900px 400px at 85% 0,#123173 0,transparent 60%),var(--night);color:#EAF0FF;padding:56px 0 64px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9FB3E0}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#C3D0EE;max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.meta span{font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+main{padding:36px 0 60px}
+h2.sec{font-size:26px;margin:44px 0 16px;letter-spacing:-.01em;scroll-margin-top:80px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;text-decoration:none;color:inherit;display:block;position:relative}
+a.card:hover{border-color:var(--teal);transform:translateY(-2px);transition:.2s}
+.card .no{font:600 13px "JetBrains Mono",monospace;color:var(--teal)}.card h3{margin:6px 0 8px;font-size:19px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:15px}.card .lv{display:inline-block;margin-top:12px;font-size:13px;padding:3px 10px;border-radius:6px;background:rgba(6,153,181,.1);color:var(--teal);font-weight:600}
+.card.soon{opacity:.6}.card .badge{position:absolute;right:16px;top:16px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.card.open .badge{background:var(--green);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.slidebox{background:#040B1E;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.slidebox iframe{width:100%;height:100%;border:0;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.group{margin:26px 0 8px;font-size:18px;color:var(--muted);font-weight:700}
+.pr{background:var(--code);border-radius:14px;overflow:hidden;margin:12px 0 16px;color:#E6EEFF}
+.pr header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 10px 18px;background:#0F1E44;font-size:14px;color:#9CB0DD}
+.pr header b{color:var(--gold)}
+.pr pre{margin:0;padding:16px 18px 18px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6}
+.copy{font:600 13px "Be Vietnam Pro",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--teal)}.copy.done{background:var(--green)}
+details.doc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+details.doc summary{cursor:pointer;padding:16px 22px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.doc summary small{font-weight:500;color:var(--muted);font-size:13px}
+.md{padding:4px 26px 26px;border-top:1.5px solid var(--line)}
+.md h1{font-size:26px;line-height:1.3}.md h2{font-size:22px;margin-top:34px;padding-top:12px;border-top:1px dashed var(--line)}.md h3{font-size:18px}
+.md table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.md th{background:rgba(14,58,151,.08)}
+.md blockquote{margin:14px 0;padding:10px 18px;border-left:5px solid var(--teal);background:rgba(6,153,181,.07);border-radius:0 10px 10px 0}
+.md code{font-size:.9em;background:rgba(14,58,151,.08);padding:1px 6px;border-radius:5px}.md .pr code{background:none;padding:0;font-size:inherit}
+.md li{margin:3px 0}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.files li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.files li span{font-family:"JetBrains Mono",monospace;font-size:14px;word-break:break-all}.files li small{color:var(--muted);display:block;font-family:"Be Vietnam Pro";font-size:13px}
+.note{border-left:5px solid var(--gold);background:rgba(240,154,0,.08);padding:12px 18px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15px}
+footer{border-top:1.5px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+@media (max-width:640px){header.top nav{display:none}.md{padding:4px 16px 20px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI cho khối Sản xuất</a><nav><a href="index.html" class="on">Tổng quan</a><a href="buoi-01.html">Buổi 1</a><a href="buoi-02.html">Buổi 2</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">CES Global · Khóa đào tạo 6 buổi</div>
+<h1>Ứng dụng AI cho <em>khối Sản xuất</em></h1>
+<p>Kèm cặp trợ lý Claude từ ngày đầu nhận việc tới lúc điều phối được cả một đội agent nhà máy. Mỗi buổi có slide, câu lệnh sao chép sẵn, tài liệu làm theo từng bước và bộ file thực hành.</p>
+<div class="meta"><span>6 buổi · 150 phút mỗi buổi</span><span>Claude Desktop, chế độ Code</span><span>Nhà máy mẫu Minh An</span></div></div></section>
+<main><div class="wrap">
+<h2 class="sec">Lộ trình 6 buổi</h2><div class="cards"><a class="card open" href="buoi-01.html"><span class="badge">Đã mở</span><div class="no">BUỔI 1</div><h3>Thiết lập Claude và bộ não nhà máy Minh An</h3><p>Claude biết bạn là ai, biết nội quy, biết giữ bí mật. Mọi buổi sau xây trên phần nền này.</p><span class="lv">Claude Desktop, CLAUDE.md, bảo mật ba mức</span></a><a class="card open" href="buoi-02.html"><span class="badge">Đã mở</span><div class="no">BUỔI 2</div><h3>Skill: đóng gói SOP, WI, đào tạo công nhân mới và báo cáo ca</h3><p>Đóng gói việc lặp lại thành Skill để gọi lại bằng một câu, kết quả đúng một khuôn cho cả nhà máy.</p><span class="lv">Skill</span></a><div class="card soon"><span class="badge">Sắp mở</span><div class="no">BUỔI 3</div><h3>MCP và Routine: nối Claude với kế hoạch, vật tư, tồn kho, mua hàng</h3><p>Nối Claude với dữ liệu nhà máy theo mức kết nối doanh nghiệp đang có, đặt Routine chạy theo lịch mỗi sáng.</p><span class="lv">MCP, tool, Routine</span></div><div class="card soon"><span class="badge">Sắp mở</span><div class="no">BUỔI 4</div><h3>Kết hợp Skill, MCP và tool đa phương tiện cho QA/QC</h3><p>Chọn đúng cách dùng AI cho từng việc; áp dụng vào ảnh lỗi, Pareto, 8D, NCR/CAPA.</p><span class="lv">Skill + MCP + ảnh</span></div><div class="card soon"><span class="badge">Sắp mở</span><div class="no">BUỔI 5</div><h3>Agent chuyên trách và Subagent cho bảo trì, an toàn, năng suất</h3><p>Giao trọn một vai cho Agent; hai agent chạy nối tiếp; dựng ứng dụng quản lý sản xuất.</p><span class="lv">Agent, Subagent, Vibe Code</span></div><div class="card soon"><span class="badge">Sắp mở</span><div class="no">BUỔI 6</div><h3>Agent Team: đội agent nhà máy và lộ trình triển khai</h3><p>Đội agent do Agent Điều phối dẫn dắt, có điểm duyệt của con người; kế hoạch 30-60-90 ngày.</p><span class="lv">Agent Team, Vibe Code</span></div></div>
+<h2 class="sec">Chuẩn bị trước khóa học</h2>
+<div class="card"><ul style="margin:0;padding-left:20px">
+<li>Cài Claude Desktop từ trang chính thức <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>.</li>
+<li>Đăng nhập tài khoản gói Pro, Max, Team hoặc Enterprise. Gói miễn phí không dùng được chế độ Code.</li>
+<li>Máy Windows: cài Git for Windows khi ứng dụng yêu cầu.</li>
+<li>Dữ liệu đưa vào Claude: chỉ mức xanh, hoặc mức vàng đã che tên người, tên khách hàng, con số nhạy cảm. Không đưa giá, lương, hồ sơ cá nhân.</li></ul></div>
+</div></main>
+<footer><div class="wrap">Ứng dụng AI cho khối Sản xuất · Đơn vị tổ chức: CES Global · Giảng viên: Lưu Tuấn Anh. Dữ liệu thực hành là dữ liệu giả lập của nhà máy mẫu Minh An.</div></footer>
+<script>
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.pr').querySelector('pre').innerText.trim();const l=b.textContent;b.textContent=(await copyText(t))?'Đã chép':'Bôi đen để chép';b.classList.add('done');setTimeout(()=>{b.textContent=l;b.classList.remove('done')},1600)}));
+</script></body></html>
