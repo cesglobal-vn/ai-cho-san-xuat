@@ -398,10 +398,33 @@ EXTRA_CSS = """
 .prompt.sm pre{max-height:520px;overflow:auto}
 """
 
+# Gắn tên cảnh GSAP cho các khoảnh khắc chính (xem _scripts/slide_gsap_scenes.js)
+SCENE_TAGS = {0: "cover", 4: "skillflow", 8: "sign", 11: "loop", 12: "five", 19: "trigger", len(S) - 1: "qa"}
+for i, name in SCENE_TAGS.items():
+    S[i] = S[i].replace("<section ", f'<section data-scene="{name}" ', 1)
+
+# GSAP chạy offline: nhúng thẳng thư viện từ skill slidemotion
+VENDOR = pathlib.Path.home() / ".claude/skills/slidemotion/runtime/vendor/gsap-3.15.0"
+GSAP_JS = "".join(f"<script>/* {f} */\n{(VENDOR / f).read_text(encoding='utf-8')}\n</script>\n" for f in
+                  ["gsap.min.js", "SplitText.min.js", "DrawSVGPlugin.min.js", "ScrambleTextPlugin.min.js", "MotionPathPlugin.min.js"])
+GSAP_JS += "<script>\n" + (ROOT / "_scripts/slide_gsap_scenes.js").read_text(encoding="utf-8") + "\n</script>\n"
+EXTRA_CSS += """
+/* Có GSAP thì tắt hiệu ứng CSS cũ để không chồng nhau */
+.gsap .slide.active [data-a],.gsap .slide.active .mark-q,.gsap .slide.active .check li i svg{animation:none!important}
+.gsap .check li i svg{stroke-dashoffset:0}
+.vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs .mono,.card .mono{overflow-wrap:anywhere}
+"""
+
 pre = B1[:B1.index('<div id="deck">')].replace("</style>", EXTRA_CSS + "</style>", 1)
+# Bỏ khối tắt hiệu ứng theo prefers-reduced-motion: slide trình chiếu cần chuyển động
+pre = re.sub(r"@media \(prefers-reduced-motion:reduce\)\{.*?\}\s*\}", "", pre, flags=re.S)
 pre = pre.replace("<title>Buổi 1 - Thiết lập Claude</title>", "<title>Buổi 2 - Skill</title>")
 tail = B1[B1.index('\n</div>\n\n<div id="progress">'):]
 tail = tail.replace("const floor = document.getElementById('floor');", "const floor = document.getElementById('floor') || document.createElement('div');")
+assert tail.count("cur = n;") == 1
+tail = tail.replace("cur = n;", "cur = n; dispatchEvent(new CustomEvent('deck:go', {detail: {n, el: next, dir}}));")
+i_script = tail.index("<script>")
+tail = tail[:i_script] + GSAP_JS + tail[i_script:]
 out = pre + '<div id="deck">\n\n' + "\n".join(S) + tail
 dst = D2 / "slide-buoi-02.html"
 dst.write_text(out, encoding="utf-8")
